@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cozzyplay.app",
+      "sha256_cert_fingerprints": [
+        "5A:91:BD:3D:3E:C0:32:CE:FC:30:F7:87:E9:59:A3:23:37:7A:26:EB:C9:C5:31:14:4A:34:CE:06:6E:86:78:10",
+        "C4:7F:84:BA:C0:85:0F:D8:FC:C4:17:A2:80:E7:3A:94:83:43:CB:A8:C1:DD:1A:D0:5A:C0:66:69:B3:BB:F1:EB"
+      ]
+    }
+  }
+]
