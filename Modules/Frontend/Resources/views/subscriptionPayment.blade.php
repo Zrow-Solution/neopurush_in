@@ -807,6 +807,7 @@
                         }
                     });
                 });
+
                 // Razor Pay
                 $('#payment-form').on('submit', function(e) {
 
@@ -1001,7 +1002,7 @@
                         }
                     });
                 });
-                
+
                 // Cashfree
                 $('#payment-form').on('submit', function(e) {
                     const btn = $("#paymentSubmitBtn");

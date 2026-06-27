@@ -31,6 +31,7 @@ use PayPal\Api\PaymentExecution;
 use PayPal\Rest\ApiContext;
 use PayPal\Auth\OAuthTokenCredential;
 use Illuminate\Support\Facades\DB;
+
 class PaymentController extends Controller
 {
     use SubscriptionTrait;
@@ -47,11 +48,11 @@ class PaymentController extends Controller
         $planId = $request->input('plan_id');
         $promotionId = $request->input('promotionId');
         $planName = $request->input('plan_name');
-        $plan= Plan::where('status',1)->with('planLimitation')->get();
+        $plan = Plan::where('status', 1)->with('planLimitation')->get();
 
         $plans = PlanResource::collection($plan);
 
-        $activeSubscriptions = Subscription::where('user_id', auth()->id())->where('status', 'active')->where('end_date', '>', now())->orderBy('id','desc')->first();
+        $activeSubscriptions = Subscription::where('user_id', auth()->id())->where('status', 'active')->where('end_date', '>', now())->orderBy('id', 'desc')->first();
         $currentPlanId = $activeSubscriptions ? $activeSubscriptions->plan_id : null;
 
         $userProfiles = \App\Models\UserMultiProfile::where('user_id', auth()->id())->get();
@@ -61,12 +62,12 @@ class PaymentController extends Controller
         $planId = $planId ?? $currentPlanId ?? Plan::first()->id ?? null;
 
         $promotions = Coupon::where('status', 1)
-        ->where('start_date', '<=', now())
-        ->where('expire_date', '>=', now())
-        ->get();
+            ->where('start_date', '<=', now())
+            ->where('expire_date', '>=', now())
+            ->get();
 
         $clientKey = GetpaymentMethod('midtrans_client_id');
-        $view = view('frontend::subscriptionPayment', compact('plans', 'planId', 'currentPlanId', 'promotions', 'clientKey', 'userProfileCount','userProfiles'))->render();
+        $view = view('frontend::subscriptionPayment', compact('plans', 'planId', 'currentPlanId', 'promotions', 'clientKey', 'userProfileCount', 'userProfiles'))->render();
         return response()->json(['success' => true, 'view' => $view]);
     }
 
@@ -152,7 +153,6 @@ class PaymentController extends Controller
             ]);
 
             return response()->json(['redirect' => $checkout_session->url]);
-
         } catch (\Stripe\Exception\InvalidRequestException $e) {
 
             $errorMessage = $e->getMessage();
@@ -160,14 +160,13 @@ class PaymentController extends Controller
                 $errorMessage = "The amount entered is too low to process a payment. Please increase the amount and try again.";
             }
             return response()->json(['error' => $errorMessage], 400);
-
         } catch (\Exception $e) {
 
             return response()->json(['error' => 'Something went wrong. Please try again later.'], 500);
         }
     }
 
-    
+
     protected function PayUPayment(Request $request)
     {
         try {
@@ -227,7 +226,6 @@ class PaymentController extends Controller
                     'service_provider' => '',
                 ]
             ]);
-
         } catch (\Exception $e) {
 
             Log::error('PayU Error', [
@@ -257,7 +255,7 @@ class PaymentController extends Controller
             if (!$payuKey || !$payuSalt) {
 
                 return response()->json([
-                    'success' => false, 
+                    'success' => false,
                     'message' => 'PayU credentials missing'
                 ], 400);
             }
@@ -271,7 +269,7 @@ class PaymentController extends Controller
                 ], 404);
             }
 
-            $txnid = 'PAYU' . time() . rand(100,999);
+            $txnid = 'PAYU' . time() . rand(100, 999);
 
             $amount = number_format((float) $request->price, 2, '.', '');
 
@@ -317,7 +315,6 @@ class PaymentController extends Controller
                     'environment' => 'production',
                 ]
             ]);
-
         } catch (\Exception $e) {
 
             Log::error('PayU API Error', [
@@ -331,7 +328,7 @@ class PaymentController extends Controller
             ], 500);
         }
     }
-    
+
     public function generatePayUHash(Request $request)
     {
         try {
@@ -353,7 +350,6 @@ class PaymentController extends Controller
                 'status' => true,
                 'hash' => $hash
             ]);
-
         } catch (\Exception $e) {
             Log::error('PayU Hash Error', [
                 'message' => $e->getMessage()
@@ -365,7 +361,7 @@ class PaymentController extends Controller
             ], 500);
         }
     }
-    
+
     public function payuCallbackApi(Request $request)
     {
         try {
@@ -474,7 +470,7 @@ class PaymentController extends Controller
             ]);
         }
     }
-    
+
     protected function RazorpayPayment(Request $request, $price)
     {
         $baseURL = env('APP_URL');
@@ -483,7 +479,7 @@ class PaymentController extends Controller
         $plan_id = $request->input('plan_id');
         $promotion_id = $request->input('promotion_id');
         $priceInPaise = $price * 100;
-        $currency=GetcurrentCurrency();
+        $currency = GetcurrentCurrency();
         $formattedCurrency = strtoupper(strtolower($currency));
         $api = new \Razorpay\Api\Api($razorpayKey, $razorpaySecret);
 
@@ -516,10 +512,9 @@ class PaymentController extends Controller
                     'contact' => auth()->user()->phone ?? ''
                 ]
             ]);
-
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 400);
-          }
+        }
     }
 
 
@@ -585,16 +580,16 @@ class PaymentController extends Controller
         $secretKey = setting('zwitch_secretkey');
 
         //  AMOUNT MUST BE IN PAISE
-        $amountPaise = round($request->amount,2);
+        $amountPaise = round($request->amount, 2);
 
         $tranId = uniqid('txn_');
         $state = encrypt([
-                    'user_id'       => $request->user_id,
-                    'plan_id'       => $request->plan_id,
-                    'promotion_id'  => $request->promotion_id,
-                    'amount'        => $request->amount, // rupees, for DB only
-                ]);
-                $payload = [
+            'user_id'       => $request->user_id,
+            'plan_id'       => $request->plan_id,
+            'promotion_id'  => $request->promotion_id,
+            'amount'        => $request->amount, // rupees, for DB only
+        ]);
+        $payload = [
             "amount"   => $amountPaise,
             "currency" => "INR",
             "name"     => $request->name ?? 'Customer',
@@ -624,17 +619,14 @@ class PaymentController extends Controller
 
         $token = $res->json()['id'];
 
-        
+
         return response()->json([
             "success"      => true,
             "redirect_url" => url("/zwitch/checkout/{$token}?state={$state}")
         ]);
     }
 
-    public function ZwithAPISuccess()
-    {
-           
-    }
+    public function ZwithAPISuccess() {}
 
     public function zwitchPaymentSuccess(Request $request)
     {
@@ -647,8 +639,8 @@ class PaymentController extends Controller
             $promotion_id = $data['promotion_id'];
             $amount       = $data['amount'];
             $payment_id   = $request->payment_id;
-                // basic validation
-          
+            // basic validation
+
             if (!$user_id || !$plan_id || !$amount || !$payment_id) {
                 return response()->json([
                     'success' => false,
@@ -694,9 +686,6 @@ class PaymentController extends Controller
             $user->update(['is_subscribe' => 1]);
 
             return redirect()->route('zredirect');
-            
-            
-
         } catch (\Throwable $e) {
             return response()->json([
                 'success' => false,
@@ -706,14 +695,14 @@ class PaymentController extends Controller
     }
 
 
-	public function checkUserSubscriptionZwitchAPI(Request $request)
+    public function checkUserSubscriptionZwitchAPI(Request $request)
     {
         $userId = $request->user_id;
 
         $user = DB::table('users')
-                    ->where('id', $userId)
-                    ->where('is_subscribe', 1)
-                    ->first();
+            ->where('id', $userId)
+            ->where('is_subscribe', 1)
+            ->first();
 
         if ($user) {
             return response()->json([
@@ -761,7 +750,7 @@ class PaymentController extends Controller
                     'name' => 'Guest User'
                 ];
             }
-            $phone = $user->phone ?? '9999999999';  
+            $phone = $user->phone ?? '9999999999';
 
             $payload = [
                 "order_id" => $appOrderId,
@@ -810,21 +799,20 @@ class PaymentController extends Controller
                 ],
                 'mode' => $mode,
             ]);
-
         } catch (\Exception $e) {
             return response()->json([
                 'error' => "Cashfree Error: " . $e->getMessage()
             ], 400);
         }
     }
-    
+
     public function createCashfreeOrder(Request $request)
     {
-    try {
-        Log::info("Cashfree Order Init Started");
+        try {
+            Log::info("Cashfree Order Init Started");
 
-        // MODE (sandbox / production)
-         $clientId = GetpaymentMethod('cashfree_publickey');
+            // MODE (sandbox / production)
+            $clientId = GetpaymentMethod('cashfree_publickey');
             $clientSecret = GetpaymentMethod('cashfree_secretkey');
             $mode = GetpaymentMethod('cashfree_mode') ?? 'production';
 
@@ -833,100 +821,99 @@ class PaymentController extends Controller
                 ? "https://api.cashfree.com/pg/orders"
                 : "https://sandbox.cashfree.com/pg/orders";
 
-        Log::info("Mode & Keys", [
-            "mode" => $mode,
-            "clientId" => $clientId,
-        ]);
+            Log::info("Mode & Keys", [
+                "mode" => $mode,
+                "clientId" => $clientId,
+            ]);
 
-        // Inputs
-        $price = $request->price;
-        $plan_id = $request->plan_id;
-        $promotion_id = $request->promotion_id;
+            // Inputs
+            $price = $request->price;
+            $plan_id = $request->plan_id;
+            $promotion_id = $request->promotion_id;
 
-        Log::info("Inputs", compact('price', 'plan_id', 'promotion_id'));
+            Log::info("Inputs", compact('price', 'plan_id', 'promotion_id'));
 
-        // Create unique CF Order ID
-        $appOrderId = "CF_" . time();
+            // Create unique CF Order ID
+            $appOrderId = "CF_" . time();
 
-        // User (guest fallback)
-        $user = auth()->user() ?? (object) [
-            "id" => "guest",
-            "email" => "guest@example.com",
-            "phone" => "9999999999",
-            "name" => "Guest User"
-        ];
+            // User (guest fallback)
+            $user = auth()->user() ?? (object) [
+                "id" => "guest",
+                "email" => "guest@example.com",
+                "phone" => "9999999999",
+                "name" => "Guest User"
+            ];
 
-        // Payload (same as Node.js)
-        $payload = [
-            "order_id" => $appOrderId,
-            "order_amount" => $price,
-            "order_currency" => "INR",
+            // Payload (same as Node.js)
+            $payload = [
+                "order_id" => $appOrderId,
+                "order_amount" => $price,
+                "order_currency" => "INR",
 
-            "customer_details" => [
-                "customer_id" => (string)$user->id,
-                "customer_email" => $user->email,
-                "customer_phone" => $user->phone,
-                "customer_name" => $user->name,
-            ],
+                "customer_details" => [
+                    "customer_id" => (string)$user->id,
+                    "customer_email" => $user->email,
+                    "customer_phone" => $user->phone,
+                    "customer_name" => $user->name,
+                ],
 
-            "order_meta" => [
-                "return_url" => route('payment.success') . "?gateway=cashfree&order_id={$appOrderId}&plan_id={$plan_id}",
-                "notify_url" => url('/payment/cashfree/webhook'),
-            ],
-        ];
+                "order_meta" => [
+                    "return_url" => route('payment.success') . "?gateway=cashfree&order_id={$appOrderId}&plan_id={$plan_id}",
+                    "notify_url" => url('/payment/cashfree/webhook'),
+                ],
+            ];
 
-        Log::info("Payload", $payload);
+            Log::info("Payload", $payload);
 
-        // API Request
-        $response = Http::withHeaders([
-            "Content-Type"   => "application/json",
-            "x-client-id"    => $clientId,
-            "x-client-secret"=> $clientSecret,
-            "x-api-version"  => "2025-01-01",
-        ])->post($baseUrl, $payload);
+            // API Request
+            $response = Http::withHeaders([
+                "Content-Type"   => "application/json",
+                "x-client-id"    => $clientId,
+                "x-client-secret" => $clientSecret,
+                "x-api-version"  => "2025-01-01",
+            ])->post($baseUrl, $payload);
 
-        Log::info("CF Raw Response", [
-            "status" => $response->status(),
-            "body"   => $response->json(),
-        ]);
+            Log::info("CF Raw Response", [
+                "status" => $response->status(),
+                "body"   => $response->json(),
+            ]);
 
-        $body = $response->json();
+            $body = $response->json();
 
-        // Validation
-        if (!$response->successful() || empty($body['payment_session_id'])) {
-            Log::error("Cashfree Order Failed", $body);
+            // Validation
+            if (!$response->successful() || empty($body['payment_session_id'])) {
+                Log::error("Cashfree Order Failed", $body);
+                return response()->json([
+                    "error" => "Cashfree order creation failed",
+                    "details" => $body
+                ], 500);
+            }
+
+            Log::info("Cashfree Order Success", [
+                "cf_order_id" => $body['cf_order_id']
+            ]);
+
+            // Final Response (Same as Node.js)
             return response()->json([
-                "error" => "Cashfree order creation failed",
-                "details" => $body
+                "payment_session_id" => $body['payment_session_id'],
+                "cf_order_id" => $body['cf_order_id'],
+                "plan_id" => $plan_id,
+                "promotion_id" => $promotion_id,
+                "mode" => $mode,
+            ]);
+        } catch (\Exception $e) {
+            Log::error("Cashfree Exception", [
+                "error" => $e->getMessage(),
+                "line" => $e->getLine(),
+                "file" => $e->getFile()
+            ]);
+
+            return response()->json([
+                "error" => "Cashfree Error: " . $e->getMessage()
             ], 500);
         }
-
-        Log::info("Cashfree Order Success", [
-            "cf_order_id" => $body['cf_order_id']
-        ]);
-
-        // Final Response (Same as Node.js)
-        return response()->json([
-            "payment_session_id" => $body['payment_session_id'],
-            "cf_order_id" => $body['cf_order_id'],
-            "plan_id" => $plan_id,
-            "promotion_id" => $promotion_id,
-            "mode" => $mode,
-        ]);
-
-    } catch (\Exception $e) {
-        Log::error("Cashfree Exception", [
-            "error" => $e->getMessage(),
-            "line" => $e->getLine(),
-            "file" => $e->getFile()
-        ]);
-
-        return response()->json([
-            "error" => "Cashfree Error: " . $e->getMessage()
-        ], 500);
     }
-    }
-    
+
     protected function PaystackPayment(Request $request)
     {
         $baseURL = env('APP_URL');
@@ -937,7 +924,7 @@ class PaymentController extends Controller
         $plan_id = $request->input('plan_id');
         $priceInKobo = $price * 100; // Paystack uses kobo
 
-        $currency=GetcurrentCurrency();
+        $currency = GetcurrentCurrency();
         $formattedCurrency = strtoupper(strtolower($currency));
 
 
@@ -965,7 +952,7 @@ class PaymentController extends Controller
 
             $message = isset($responseBody['message']) ? $responseBody['message'] : 'Something went wrong, choose a different method';
 
-            return response()->json(['error' =>$message], 400);
+            return response()->json(['error' => $message], 400);
         }
     }
     /**
@@ -1045,7 +1032,7 @@ class PaymentController extends Controller
             $currency = GetcurrentCurrency();
             $formattedCurrency = strtoupper(strtolower($currency));
 
-             $logo=GetSettingValue('mini_logo') ? setBaseUrlWithFileName(GetSettingValue('mini_logo'),'image','logos') :  asset(setting('mini_logo'));
+            $logo = GetSettingValue('mini_logo') ? setBaseUrlWithFileName(GetSettingValue('mini_logo'), 'image', 'logos') :  asset(setting('mini_logo'));
 
             // Generate unique transaction reference
             $tx_ref = 'FLW-' . uniqid() . '-' . time();
@@ -1075,7 +1062,6 @@ class PaymentController extends Controller
                     'redirect_url' => $baseURL . '/payment/success?gateway=flutterwave'
                 ]
             ]);
-
         } catch (\Exception $e) {
             Log::error('Flutterwave Payment Error:', [
                 'error' => $e->getMessage(),
@@ -1222,7 +1208,7 @@ class PaymentController extends Controller
     private function getAccessToken()
     {
         $clientId =  GetpaymentMethod('paypal_clientid');
-        $clientSecret =GetpaymentMethod('paypal_secretkey');
+        $clientSecret = GetpaymentMethod('paypal_secretkey');
 
         $client = new Client();
         $response = $client->post('https://api.sandbox.paypal.com/v1/oauth2/token', [
@@ -1334,9 +1320,6 @@ class PaymentController extends Controller
             Log::info("Duplicate transaction skipped", ['txn' => $transaction_id]);
             return;
         }
-
-        //  REMOVE this (rocketpay me galat ho raha tha)
-        // Subscription::where('user_id', $user->id)->where('status', 'active')->update(['status' => 'inactive']);
 
         $plan = Plan::findOrFail($plan_id);
         $limitation_data = PlanlimitationMappingResource::collection($plan->planLimitation);
@@ -1547,7 +1530,6 @@ class PaymentController extends Controller
                 $transaction_id,
                 $promotion_id
             );
-
         } catch (\Exception $e) {
 
             Log::error("PayU Success Error: " . $e->getMessage());
@@ -1556,16 +1538,16 @@ class PaymentController extends Controller
                 ->with('error', $e->getMessage());
         }
     }
-    
+
     protected function handleStripeSuccess(Request $request)
     {
         $sessionId = $request->input('session_id');
-        $stripe_secret_key=GetpaymentMethod('stripe_secretkey');
+        $stripe_secret_key = GetpaymentMethod('stripe_secretkey');
         $stripe = new StripeClient($stripe_secret_key);
 
         try {
             $session = $stripe->checkout->sessions->retrieve($sessionId);
-            return $this->handlePaymentSuccess($session->metadata->plan_id, $session->amount_total / 100, 'stripe', $session->payment_intent  ,$session->metadata->promotion_id );
+            return $this->handlePaymentSuccess($session->metadata->plan_id, $session->amount_total / 100, 'stripe', $session->payment_intent, $session->metadata->promotion_id);
         } catch (\Exception $e) {
             return redirect('/')->with('error', 'Payment failed: ' . $e->getMessage());
         }
@@ -1573,22 +1555,22 @@ class PaymentController extends Controller
 
     protected function handleRazorpaySuccess(Request $request)
     {
-    $paymentId = $request->input('razorpay_payment_id');
-    $razorpayOrderId = session('razorpay_order_id');
-    $plan_id = $request->input('plan_id');
+        $paymentId = $request->input('razorpay_payment_id');
+        $razorpayOrderId = session('razorpay_order_id');
+        $plan_id = $request->input('plan_id');
 
-    $razorpayKey = GetpaymentMethod('razorpay_publickey');
-    $razorpaySecret = GetpaymentMethod('razorpay_secretkey');
+        $razorpayKey = GetpaymentMethod('razorpay_publickey');
+        $razorpaySecret = GetpaymentMethod('razorpay_secretkey');
 
-    $api = new \Razorpay\Api\Api($razorpayKey, $razorpaySecret);
-    $payment = $api->payment->fetch($paymentId);
+        $api = new \Razorpay\Api\Api($razorpayKey, $razorpaySecret);
+        $payment = $api->payment->fetch($paymentId);
 
-    if ($payment['status'] == 'captured') {
-        return $this->handlePaymentSuccess($plan_id, $payment['amount'] / 100, 'razorpay', $paymentId);
-    } else {
-        return redirect('/')->with('error', 'Payment failed: ' . $payment['error_description']);
+        if ($payment['status'] == 'captured') {
+            return $this->handlePaymentSuccess($plan_id, $payment['amount'] / 100, 'razorpay', $paymentId);
+        } else {
+            return redirect('/')->with('error', 'Payment failed: ' . $payment['error_description']);
+        }
     }
-}
 
     protected function handleZwitchSuccess(Request $request)
     {
@@ -1657,8 +1639,8 @@ class PaymentController extends Controller
         // 🔐 Idempotency check
         if (
             SubscriptionTransactions::where('transaction_id', $referenceId)
-                ->where('payment_type', 'zwitch')
-                ->exists()
+            ->where('payment_type', 'zwitch')
+            ->exists()
         ) {
             return response()->json(['message' => 'Already processed'], 200);
         }
@@ -1673,7 +1655,7 @@ class PaymentController extends Controller
 
         return response()->json(['message' => 'OK'], 200);
     }
-    
+
     protected function handleCashfreeSuccess(Request $request)
     {
         try {
@@ -1722,12 +1704,11 @@ class PaymentController extends Controller
 
             // FAILED
             return redirect('/')->with('error', 'Payment failed: ' . $payment['payment_status']);
-
         } catch (\Exception $e) {
             return redirect('/')->with('error', 'Cashfree Error: ' . $e->getMessage());
         }
     }
-    
+
     protected function handlePaystackSuccess(Request $request)
     {
         $reference = $request->input('reference');
@@ -1747,7 +1728,7 @@ class PaymentController extends Controller
         }
     }
 
-   protected function handlePayPalSuccess(Request $request)
+    protected function handlePayPalSuccess(Request $request)
     {
         $paymentId = $request->input('paymentId');
         $payerId = $request->input('PayerID');
@@ -1796,10 +1777,12 @@ class PaymentController extends Controller
 
             $responseData = $response->json();
 
-            if ($response->successful() &&
+            if (
+                $response->successful() &&
                 isset($responseData['status']) &&
                 $responseData['status'] === 'success' &&
-                $responseData['data']['tx_ref'] === $tx_ref) {
+                $responseData['data']['tx_ref'] === $tx_ref
+            ) {
 
                 return $this->handlePaymentSuccess(
                     $plan_id,
@@ -1810,7 +1793,6 @@ class PaymentController extends Controller
             }
 
             throw new \Exception('Payment verification failed');
-
         } catch (\Exception $e) {
             Log::error('Flutterwave Payment Error', [
                 'error' => $e->getMessage(),
@@ -1847,7 +1829,7 @@ class PaymentController extends Controller
         return $this->handlePaymentSuccess($plan_id, $request->input('amount'), 'sadad', $transactionId);
     }
 
-   public function midtransNotification(Request $request)
+    public function midtransNotification(Request $request)
     {
         $payload = json_decode($request->getContent(), true);
 
@@ -1864,7 +1846,7 @@ class PaymentController extends Controller
 
     protected function makeSadadPaymentRequest($price, $plan_id)
     {
-        $sadad_Sadadkey=GetpaymentMethod('sadad_Sadadkey');
+        $sadad_Sadadkey = GetpaymentMethod('sadad_Sadadkey');
 
         $url = 'https://api.sadad.com/payment';
         $data = [
@@ -1897,7 +1879,7 @@ class PaymentController extends Controller
         return $this->handlePaymentSuccess($planId, $request->input('amount'), 'airtel', $transactionId);
     }
 
-     protected function handlePhonePeSuccess(Request $request)
+    protected function handlePhonePeSuccess(Request $request)
     {
         $transactionId = $request->input('transaction_id');
         $paymentStatus = $request->input('status');
@@ -1912,7 +1894,7 @@ class PaymentController extends Controller
 
     protected function makePhonePePaymentRequest($price, $plan_id)
     {
-        $currency=GetcurrentCurrency();
+        $currency = GetcurrentCurrency();
 
         $formattedCurrency = strtoupper(strtolower($currency));
 
@@ -1935,11 +1917,11 @@ class PaymentController extends Controller
 
         return json_decode($response->getBody());
     }
-  
+
     protected function makeAirtelPaymentRequest($price, $plan_id)
     {
 
-        $airtel_money_secretkey=GetpaymentMethod('airtel_money_secretkey');
+        $airtel_money_secretkey = GetpaymentMethod('airtel_money_secretkey');
 
 
         $url = 'https://api.airtel.com/payment';
@@ -1966,13 +1948,13 @@ class PaymentController extends Controller
         $today = now()->toDateString();
 
         $promotions = Coupon::where('status', 1)
-        ->whereDate('start_date', '<=', $today)
-        ->whereDate('expire_date', '>=', $today)
-            ->where(function($query) use ($planId) {
+            ->whereDate('start_date', '<=', $today)
+            ->whereDate('expire_date', '>=', $today)
+            ->where(function ($query) use ($planId) {
                 $query->whereDoesntHave('subscriptionPlans')
-                      ->orWhereHas('subscriptionPlans', function($q) use ($planId) {
-                          $q->where('subscription_plan_id', $planId);
-                      });
+                    ->orWhereHas('subscriptionPlans', function ($q) use ($planId) {
+                        $q->where('subscription_plan_id', $planId);
+                    });
             })
             ->get();
         return response()->json([
@@ -2027,7 +2009,7 @@ class PaymentController extends Controller
     {
         //
     }
-  
+
     public function createPaymentzwitch(Request $request)
     {
         $paymentType = $request->payment_type; // UPI | CARD
@@ -2037,7 +2019,7 @@ class PaymentController extends Controller
         $accessKey = setting('zwitch_publickey');
         $secretKey = setting('zwitch_secretkey');
 
-        
+
         if ($paymentType === 'UPI') {
 
             $payload = [
@@ -2102,18 +2084,18 @@ class PaymentController extends Controller
         ]);
     }
 
-  
+
     public function zwitchWebhook(Request $request)
     {
         try {
 
             $payload = $request->all();
-          
-			$transactionId  = $payload['id'] ?? null;
+
+            $transactionId  = $payload['id'] ?? null;
             $event          = $payload['event'] ?? null;
             $tokenId        = $payload['id'] ?? null;
             $tokenStatus    = $payload['status'] ?? null;
-			
+
             $payment        = $payload['payment'] ?? [];
 
             $paymentId      = $payment['id'] ?? null;
@@ -2161,7 +2143,6 @@ class PaymentController extends Controller
                 'success' => true,
                 'message' => 'Webhook received'
             ], 200);
-
         } catch (\Throwable $e) {
             return response()->json([
                 'success' => false,
@@ -2169,8 +2150,8 @@ class PaymentController extends Controller
             ], 500);
         }
     }
-	
-  	public function checkZwitchPaymentStatus(Request $request)
+
+    public function checkZwitchPaymentStatus(Request $request)
     {
         try {
 
@@ -2218,7 +2199,6 @@ class PaymentController extends Controller
                 'status'  => 'pending',
                 'data'    => $payment
             ]);
-
         } catch (\Throwable $e) {
             return response()->json([
                 'success' => false,
@@ -2240,7 +2220,7 @@ class PaymentController extends Controller
                 return response()->json(["error" => "Invalid user/plan"], 400);
             }
 
-            
+
             // ===============================
             $start_date = now();
             $end_date = $this->get_plan_expiration_date(
@@ -2322,7 +2302,6 @@ class PaymentController extends Controller
                 "redirect" => $approvalLink,
                 "mandate_id" => $mandateId
             ]);
-
         } catch (\Throwable $e) {
 
             Log::error("RocketPay Error", [
@@ -2333,7 +2312,7 @@ class PaymentController extends Controller
                 "error" => $e->getMessage()
             ], 500);
         }
-    }	
+    }
 
 
     public function confirmRocketpay(Request $request)
@@ -2348,7 +2327,6 @@ class PaymentController extends Controller
 
             // 🔥 PAYMENT TRIGGER
             return $this->createRocketpayInstallment($mandateId);
-
         } catch (\Throwable $e) {
             return response()->json(["error" => $e->getMessage()], 500);
         }
@@ -2393,7 +2371,6 @@ class PaymentController extends Controller
                 "success" => true,
                 "message" => "Payment triggered"
             ]);
-
         } catch (\Throwable $e) {
             return response()->json(["error" => $e->getMessage()], 500);
         }
@@ -2533,7 +2510,6 @@ class PaymentController extends Controller
             ]);
 
             return response()->json(['status' => true]);
-
         } catch (\Exception $e) {
 
             DB::table('debug_logs')->insert([
@@ -2546,7 +2522,7 @@ class PaymentController extends Controller
             return response()->json(['status' => false], 500);
         }
     }
-  
+
     public function checkRocketpayStatus($mandate_id)
     {
         $baseUrl = rtrim(env('ROCKETPAY_URL'), '/');

@@ -17,34 +17,39 @@ class RocketpayBilling extends Command
 
     public function handle()
     {
+        $now = now()->setTimezone('Asia/Kolkata');
+
         DB::table('debug_logs')->insert([
             'type' => 'cron',
             'action' => 'start',
             'message' => 'Cron job started',
-            'data' => json_encode(['time' => now()])
+            'data' => $now
         ]);
 
-        $now = now()->setTimezone('Asia/Kolkata');
-        $baseUrl = rtrim(env('ROCKETPAY_URL'), '/');
 
+        $baseUrl = rtrim(env('ROCKETPAY_URL'), '/');
+        $today = now()->toDateString();
         $subscriptions = Subscription::whereNotNull('mandate_id')
             ->where('status', 'active')
-            ->whereDate('end_date', '<=', $now)
+            ->whereDate('end_date', today())
             ->get();
 
-          DB::table('debug_logs')->insert([
+        DB::table('debug_logs')->insert([
             'type' => 'cron',
-            'action' => 'count',
-            'message' => 'Subscriptions count',
+            'action' => 'matched_subscriptions',
+            'message' => 'Subscriptions selected',
             'data' => json_encode([
-              'count' => $subscriptions->count()
+                'date' => today()->toDateString(),
+                'count' => $subscriptions->count(),
+                'ids' => $subscriptions->pluck('id')->toArray()
             ])
-          ]);
-      
+        ]);
+
+
         foreach ($subscriptions as $subscription) {
 
             try {
-             
+
                 // STEP 1: check pending installments from Rocketpay
                 $check = Http::withHeaders([
                     "x-app-context" => "MERCHANT_API",
@@ -123,7 +128,6 @@ class RocketpayBilling extends Command
                     "subscription_id" => $subscription->id,
                     "response" => $response->json()
                 ]);
-
             } catch (\Throwable $e) {
 
                 DB::table('debug_logs')->insert([

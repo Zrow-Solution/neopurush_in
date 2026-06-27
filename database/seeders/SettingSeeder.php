@@ -26,9 +26,9 @@ class SettingSeeder extends Seeder
         //     ];
         //     $service = Setting::create($service);
         // }
-        $data = (array (    
+        $data = (array(
             0 =>
-            array (
+            array(
                 'id' => 1,
                 'name' => 'movie',
                 'val' => '1',
@@ -42,7 +42,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             1 =>
-            array (
+            array(
                 'id' => 2,
                 'name' => 'tvshow',
                 'val' => '1',
@@ -56,7 +56,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             2 =>
-            array (
+            array(
                 'id' => 3,
                 'name' => 'livetv',
                 'val' => '1',
@@ -70,7 +70,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             3 =>
-            array (
+            array(
                 'id' => 4,
                 'name' => 'video',
                 'val' => '1',
@@ -84,7 +84,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             4 =>
-            array (
+            array(
                 'id' => 5,
                 'name' => 'enable_tmdb_api',
                 'val' => '1',
@@ -98,7 +98,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             5 =>
-            array (
+            array(
                 'id' => 6,
                 'name' => 'app_name',
                 'val' => 'Streamit: Your Ultimate Entertainment Hub',
@@ -112,7 +112,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             6 =>
-            array (
+            array(
                 'id' => 7,
                 'name' => 'user_app_name',
                 'val' => 'Streamit: Your Ultimate Entertainment Hub',
@@ -126,7 +126,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             7 =>
-            array (
+            array(
                 'id' => 8,
                 'name' => 'helpline_number',
                 'val' => '+15265897485',
@@ -140,7 +140,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             8 =>
-            array (
+            array(
                 'id' => 9,
                 'name' => 'inquriy_email',
                 'val' => 'hello@iqonic.design',
@@ -154,7 +154,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             9 =>
-            array (
+            array(
                 'id' => 10,
                 'name' => 'short_description',
                 'val' => 'StreamIt: Your Ultimate Destination for Unlimited Movies and Shows!',
@@ -168,7 +168,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             10 =>
-            array (
+            array(
                 'id' => 11,
                 'name' => 'google_analytics',
                 'val' => 'Google Analytics',
@@ -182,7 +182,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             11 =>
-            array (
+            array(
                 'id' => 12,
                 'name' => 'default_language',
                 'val' => 'en',
@@ -196,7 +196,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             12 =>
-            array (
+            array(
                 'id' => 13,
                 'name' => 'default_time_zone',
                 'val' => 'Asia/Kolkata',
@@ -210,7 +210,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             13 =>
-            array (
+            array(
                 'id' => 14,
                 'name' => 'disc_type',
                 'val' => 'local',
@@ -224,7 +224,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             14 =>
-            array (
+            array(
                 'id' => 15,
                 'name' => 'cash_payment_method',
                 'val' => '1',
@@ -238,7 +238,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             15 =>
-            array (
+            array(
                 'id' => 16,
                 'name' => 'razor_payment_method',
                 'val' => '1',
@@ -252,7 +252,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             16 =>
-            array (
+            array(
                 'id' => 17,
                 'name' => 'razorpay_secretkey',
                 'val' => '',
@@ -266,7 +266,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             17 =>
-            array (
+            array(
                 'id' => 18,
                 'name' => 'razorpay_publickey',
                 'val' => '',
@@ -280,7 +280,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             18 =>
-            array (
+            array(
                 'id' => 19,
                 'name' => 'str_payment_method',
                 'val' => '1',
@@ -294,7 +294,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             19 =>
-            array (
+            array(
                 'id' => 20,
                 'name' => 'stripe_secretkey',
                 'val' => '',
@@ -308,7 +308,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             20 =>
-            array (
+            array(
                 'id' => 21,
                 'name' => 'stripe_publickey',
                 'val' => '',
@@ -322,7 +322,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             21 =>
-            array (
+            array(
                 'id' => 22,
                 'name' => 'paystack_payment_method',
                 'val' => '1',
@@ -336,7 +336,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             22 =>
-            array (
+            array(
                 'id' => 23,
                 'name' => 'paystack_secretkey',
                 'val' => '',
@@ -350,7 +350,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             23 =>
-            array (
+            array(
                 'id' => 24,
                 'name' => 'paystack_publickey',
                 'val' => '',
@@ -364,7 +364,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             24 =>
-            array (
+            array(
                 'id' => 25,
                 'name' => 'paypal_payment_method',
                 'val' => '1',
@@ -378,7 +378,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             25 =>
-            array (
+            array(
                 'id' => 26,
                 'name' => 'paypal_secretkey',
                 'val' => '',
@@ -392,7 +392,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             26 =>
-            array (
+            array(
                 'id' => 27,
                 'name' => 'paypal_clientid',
                 'val' => '',
@@ -406,7 +406,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             27 =>
-            array (
+            array(
                 'id' => 28,
                 'name' => 'flutterwave_payment_method',
                 'val' => '1',
@@ -420,7 +420,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             28 =>
-            array (
+            array(
                 'id' => 29,
                 'name' => 'flutterwave_secretkey',
                 'val' => '',
@@ -434,7 +434,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             29 =>
-            array (
+            array(
                 'id' => 30,
                 'name' => 'flutterwave_publickey',
                 'val' => '',
@@ -448,7 +448,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             30 =>
-            array (
+            array(
                 'id' => 31,
                 'name' => 'cinet_payment_method',
                 'val' => '0',
@@ -462,7 +462,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             31 =>
-            array (
+            array(
                 'id' => 32,
                 'name' => 'sadad_payment_method',
                 'val' => '0',
@@ -476,7 +476,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             32 =>
-            array (
+            array(
                 'id' => 33,
                 'name' => 'airtel_payment_method',
                 'val' => '0',
@@ -490,7 +490,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             33 =>
-            array (
+            array(
                 'id' => 34,
                 'name' => 'phonepe_payment_method',
                 'val' => '0',
@@ -504,7 +504,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             34 =>
-            array (
+            array(
                 'id' => 35,
                 'name' => 'midtrans_payment_method',
                 'val' => '0',
@@ -518,7 +518,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             35 =>
-            array (
+            array(
                 'id' => 36,
                 'name' => 'local',
                 'val' => '1',
@@ -532,7 +532,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             36 =>
-            array (
+            array(
                 'id' => 37,
                 'name' => 's3',
                 'val' => '0',
@@ -546,7 +546,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             37 =>
-            array (
+            array(
                 'id' => 38,
                 'name' => 'aws_access_key',
                 'val' => null,
@@ -560,7 +560,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             38 =>
-            array (
+            array(
                 'id' => 39,
                 'name' => 'aws_secret_key',
                 'val' => null,
@@ -574,7 +574,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             39 =>
-            array (
+            array(
                 'id' => 40,
                 'name' => 'aws_region',
                 'val' => null,
@@ -588,7 +588,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             40 =>
-            array (
+            array(
                 'id' => 41,
                 'name' => 'aws_bucket',
                 'val' => null,
@@ -602,7 +602,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             41 =>
-            array (
+            array(
                 'id' => 42,
                 'name' => 'aws_path_style',
                 'val' => 'false',
@@ -617,7 +617,7 @@ class SettingSeeder extends Seeder
             ),
 
             41 =>
-            array (
+            array(
                 'id' => 42,
                 'name' => 'tmdb_api_key',
                 'val' => '',
@@ -632,7 +632,7 @@ class SettingSeeder extends Seeder
             ),
 
             42 =>
-            array (
+            array(
                 'id' => 43,
                 'name' => 'is_social_login',
                 'val' => '1',
@@ -646,7 +646,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             43 =>
-            array (
+            array(
                 'id' => 44,
                 'name' => 'is_google_login',
                 'val' => '1',
@@ -660,7 +660,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             44 =>
-            array (
+            array(
                 'id' => 45,
                 'name' => 'is_otp_login',
                 'val' => '1',
@@ -674,7 +674,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             45 =>
-            array (
+            array(
                 'id' => 46,
                 'name' => 'is_apple_login',
                 'val' => '1',
@@ -688,7 +688,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             46 =>
-            array (
+            array(
                 'id' => 47,
                 'name' => 'is_firebase_notification',
                 'val' => '1',
@@ -702,7 +702,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             47 =>
-            array (
+            array(
                 'id' => 48,
                 'name' => 'firebase_key',
                 'val' => '',
@@ -716,7 +716,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             48 =>
-            array (
+            array(
                 'id' => 49,
                 'name' => 'is_user_push_notification',
                 'val' => '1',
@@ -730,7 +730,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             49 =>
-            array (
+            array(
                 'id' => 50,
                 'name' => 'is_application_link',
                 'val' => '1',
@@ -744,7 +744,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             50 =>
-            array (
+            array(
                 'id' => 51,
                 'name' => 'ios_url',
                 'val' => 'https://apps.apple.com/us/app/streamit-laravel/id6736365806',
@@ -758,7 +758,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             51 =>
-            array (
+            array(
                 'id' => 52,
                 'name' => 'android_url',
                 'val' => 'https://play.google.com/store/apps/details?id=com.iqonic.streamitlaravel&pcampaignid=web_share',
@@ -772,7 +772,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             52 =>
-            array (
+            array(
                 'id' => 53,
                 'name' => 'force_update',
                 'val' => '0',
@@ -786,7 +786,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             53 =>
-            array (
+            array(
                 'id' => 54,
                 'name' => 'app_version',
                 'val' => null,
@@ -800,7 +800,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             54 =>
-            array (
+            array(
                 'id' => 55,
                 'name' => 'is_ChatGPT_integration',
                 'val' => '1',
@@ -814,7 +814,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             55 =>
-            array (
+            array(
                 'id' => 56,
                 'name' => 'ChatGPT_key',
                 'val' => '',
@@ -828,7 +828,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             56 =>
-            array (
+            array(
                 'id' => 57,
                 'name' => 'google_client_id',
                 'val' => '',
@@ -842,7 +842,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             57 =>
-            array (
+            array(
                 'id' => 58,
                 'name' => 'google_client_secret',
                 'val' => '',
@@ -856,7 +856,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             58 =>
-            array (
+            array(
                 'id' => 59,
                 'name' => 'google_redirect_uri',
                 'val' => '',
@@ -870,7 +870,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             59 =>
-            array (
+            array(
                 'id' => 60,
                 'name' => 'apiKey',
                 'val' => '',
@@ -884,7 +884,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             60 =>
-            array (
+            array(
                 'id' => 61,
                 'name' => 'authDomain',
                 'val' => '',
@@ -898,7 +898,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             61 =>
-            array (
+            array(
                 'id' => 62,
                 'name' => 'databaseURL',
                 'val' => '',
@@ -912,7 +912,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             62 =>
-            array (
+            array(
                 'id' => 63,
                 'name' => 'projectId',
                 'val' => '',
@@ -926,7 +926,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             63 =>
-            array (
+            array(
                 'id' => 64,
                 'name' => 'storageBucket',
                 'val' => '',
@@ -940,7 +940,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             64 =>
-            array (
+            array(
                 'id' => 65,
                 'name' => 'messagingSenderId',
                 'val' => '',
@@ -954,7 +954,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             65 =>
-            array (
+            array(
                 'id' => 66,
                 'name' => 'appId',
                 'val' => '',
@@ -968,7 +968,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             66 =>
-            array (
+            array(
                 'id' => 67,
                 'name' => 'measurementId',
                 'val' => '',
@@ -982,7 +982,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             67 =>
-            array (
+            array(
                 'id' => 68,
                 'name' => 'demo_login',
                 'val' => '1',
@@ -996,7 +996,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             68 =>
-            array (
+            array(
                 'id' => 69,
                 'name' => 'facebook_url',
                 'val' => 'https://www.facebook.com/iqonicdesign',
@@ -1010,7 +1010,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             69 =>
-            array (
+            array(
                 'id' => 70,
                 'name' => 'x_url',
                 'val' => 'https://twitter.com/iqonicdesign',
@@ -1025,7 +1025,7 @@ class SettingSeeder extends Seeder
             ),
 
             70 =>
-            array (
+            array(
                 'id' => 71,
                 'name' => 'instagram_url',
                 'val' => 'https://www.instagram.com/iqonicdesign',
@@ -1038,9 +1038,9 @@ class SettingSeeder extends Seeder
                 'updated_at' => '2024-08-08 10:12:31',
                 'deleted_at' => NULL,
             ),
-            71 => array (
+            71 => array(
                 'id' => 72,
-                'name' => 'youtube_url',    
+                'name' => 'youtube_url',
                 'val' => 'https://www.youtube.com/c/IqonicDesign',
                 'type' => 'bussiness',
                 'datatype' => 'bussiness',
@@ -1050,8 +1050,8 @@ class SettingSeeder extends Seeder
                 'created_at' => '2024-08-08 10:12:31',
                 'updated_at' => '2024-08-08 10:12:31',
                 'deleted_at' => NULL,
-            ),  
-            72 => array (
+            ),
+            72 => array(
                 'id' => 73,
                 'name' => 'backward_seconds',
                 'val' => '10',
@@ -1064,7 +1064,7 @@ class SettingSeeder extends Seeder
                 'updated_at' => '2024-08-08 10:31:01',
                 'deleted_at' => NULL,
             ),
-            73 => array (
+            73 => array(
                 'id' => 74,
                 'name' => 'forward_seconds',
                 'val' => '10',
@@ -1077,7 +1077,7 @@ class SettingSeeder extends Seeder
                 'updated_at' => '2024-08-08 10:31:01',
                 'deleted_at' => NULL,
             ),
-            74 => array (
+            74 => array(
                 'id' => 75,
                 'name' => 'mini_logo',
                 'val' => 'img/logo/mini_logo.png',
@@ -1091,7 +1091,7 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
 
-            75 => array (
+            75 => array(
                 'id' => 76,
                 'name' => 'dark_logo',
                 'val' => 'img/logo/dark_logo.png',
@@ -1099,13 +1099,13 @@ class SettingSeeder extends Seeder
                 'datatype' => 'dark_logo',
                 'created_by' => 2,
                 'updated_by' => 2,
-                'deleted_by' => NULL,   
+                'deleted_by' => NULL,
                 'created_at' => '2024-08-08 10:31:01',
                 'updated_at' => '2024-08-08 10:31:01',
                 'deleted_at' => NULL,
 
             ),
-            76 => array (
+            76 => array(
                 'id' => 77,
                 'name' => 'loader_gif',
                 'val' => 'img/logo/loader.gif',
@@ -1118,7 +1118,7 @@ class SettingSeeder extends Seeder
                 'updated_at' => '2024-08-08 10:31:01',
                 'deleted_at' => NULL,
             ),
-            77 => array (
+            77 => array(
                 'id' => 78,
                 'name' => 'favicon',
                 'val' => 'img/logo/favicon.png',
@@ -1132,145 +1132,145 @@ class SettingSeeder extends Seeder
                 'deleted_at' => NULL,
             ),
             78 =>
-                array(
-                    'id' => 16,
-                    'name' => 'zwitch_payment_method',
-                    'val' => '1',
-                    'type' => 'zwitchPayment',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2024-08-08 10:38:37',
-                    'updated_at' => '2024-08-08 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 16,
+                'name' => 'zwitch_payment_method',
+                'val' => '1',
+                'type' => 'zwitchPayment',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
             79 =>
-                array(
-                    'id' => 17,
-                    'name' => 'zwitch_secretkey',
-                    'val' => '',
-                    'type' => 'zwitch_payment_method',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2024-08-08 10:38:37',
-                    'updated_at' => '2024-08-08 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 17,
+                'name' => 'zwitch_secretkey',
+                'val' => '',
+                'type' => 'zwitch_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
             80 =>
-                array(
-                    'id' => 18,
-                    'name' => 'zwitch_publickey',
-                    'val' => '',
-                    'type' => 'zwitch_payment_method',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2024-08-08 10:38:37',
-                    'updated_at' => '2024-08-08 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 18,
+                'name' => 'zwitch_publickey',
+                'val' => '',
+                'type' => 'zwitch_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
             81 =>
-                array(
-                    'id' => 28,
-                    'name' => 'cashfree_payment_method',
-                    'val' => '1',
-                    'type' => 'cashfreePayment',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2025-11-11 10:38:37',
-                    'updated_at' => '2025-11-11 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 28,
+                'name' => 'cashfree_payment_method',
+                'val' => '1',
+                'type' => 'cashfreePayment',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2025-11-11 10:38:37',
+                'updated_at' => '2025-11-11 10:38:37',
+                'deleted_at' => NULL,
+            ),
             82 =>
-                array(
-                    'id' => 29,
-                    'name' => 'cashfree_secretkey',
-                    'val' => '',
-                    'type' => 'cashfree_payment_method',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2025-11-11 10:38:37',
-                    'updated_at' => '2025-11-11 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 29,
+                'name' => 'cashfree_secretkey',
+                'val' => '',
+                'type' => 'cashfree_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2025-11-11 10:38:37',
+                'updated_at' => '2025-11-11 10:38:37',
+                'deleted_at' => NULL,
+            ),
             83 =>
-                array(
-                    'id' => 30,
-                    'name' => 'cashfree_publickey',
-                    'val' => '',
-                    'type' => 'cashfree_payment_method',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2025-11-11 10:38:37',
-                    'updated_at' => '2025-11-11 10:38:37',
-                    'deleted_at' => NULL,
-                ),
-          84 =>
-                array(
-                    'id' => 16,
-                    'name' => 'rocketpay_payment_method',
-                    'val' => '1',
-                    'type' => 'rocketpayPayment',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2024-08-08 10:38:37',
-                    'updated_at' => '2024-08-08 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 30,
+                'name' => 'cashfree_publickey',
+                'val' => '',
+                'type' => 'cashfree_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2025-11-11 10:38:37',
+                'updated_at' => '2025-11-11 10:38:37',
+                'deleted_at' => NULL,
+            ),
+            84 =>
+            array(
+                'id' => 16,
+                'name' => 'rocketpay_payment_method',
+                'val' => '1',
+                'type' => 'rocketpayPayment',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
             85 =>
-                array(
-                    'id' => 16,
-                    'name' => 'payu_payment_method',
-                    'val' => '1',
-                    'type' => 'payuPayment',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2024-08-08 10:38:37',
-                    'updated_at' => '2024-08-08 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 16,
+                'name' => 'payu_payment_method',
+                'val' => '1',
+                'type' => 'payuPayment',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
             86 =>
-                array(
-                    'id' => 17,
-                    'name' => 'payu_saltkey',
-                    'val' => '',
-                    'type' => 'payu_payment_method',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2024-08-08 10:38:37',
-                    'updated_at' => '2024-08-08 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 17,
+                'name' => 'payu_saltkey',
+                'val' => '',
+                'type' => 'payu_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
             87 =>
-                array(
-                    'id' => 18,
-                    'name' => 'payu_publickey',
-                    'val' => '',
-                    'type' => 'payu_payment_method',
-                    'datatype' => NULL,
-                    'created_by' => 2,
-                    'updated_by' => 2,
-                    'deleted_by' => NULL,
-                    'created_at' => '2024-08-08 10:38:37',
-                    'updated_at' => '2024-08-08 10:38:37',
-                    'deleted_at' => NULL,
-                ),
+            array(
+                'id' => 18,
+                'name' => 'payu_publickey',
+                'val' => '',
+                'type' => 'payu_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
         ));
         $sourceFilePath = base_path('public/dummy-images/json-file/streamit-laravel-flutter-firebase-adminsdk-czzah-2c84a7b029.json');
         $destinationPath = storage_path('app/data/streamit-laravel-flutter-firebase-adminsdk-czzah-2c84a7b029.json');
@@ -1288,53 +1288,53 @@ class SettingSeeder extends Seeder
         } else {
             $this->command->error('Firebase JSON file not found at ' . $sourceFilePath);
         }
-    
 
-    if (env('IS_DUMMY_DATA')) {
-        foreach ($data as $setting) {
-            \Log::info('Processing setting: ' . ($setting['name'] ?? 'unknown'));
-            if (isset($setting['name']) && $setting['name'] === 'mini_logo') {
-                \Log::info('Mini logo found: ' . ($setting['val'] ?? 'no value'));
-                $miniLogo = $this->uploadToSpaces($setting['val'], 'logos');
-                if ($miniLogo) {
-                    $filename = extractFileNameFromUrl($miniLogo, 'logos');
-                    $setting['val'] = 'img/logo/' . $filename;
+
+        if (env('IS_DUMMY_DATA')) {
+            foreach ($data as $setting) {
+                \Log::info('Processing setting: ' . ($setting['name'] ?? 'unknown'));
+                if (isset($setting['name']) && $setting['name'] === 'mini_logo') {
+                    \Log::info('Mini logo found: ' . ($setting['val'] ?? 'no value'));
+                    $miniLogo = $this->uploadToSpaces($setting['val'], 'logos');
+                    if ($miniLogo) {
+                        $filename = extractFileNameFromUrl($miniLogo, 'logos');
+                        $setting['val'] = 'img/logo/' . $filename;
+                    }
                 }
-            }
-            if (isset($setting['name']) && $setting['name'] === 'dark_logo') {
-                \Log::info('Dark logo found: ' . ($setting['val'] ?? 'no value'));
-                $darkLogo = $this->uploadToSpaces($setting['val'], 'logos');
-                if ($darkLogo) {
-                    $filename = extractFileNameFromUrl($darkLogo, 'logos');
-                    $setting['val'] = 'img/logo/' . $filename;
+                if (isset($setting['name']) && $setting['name'] === 'dark_logo') {
+                    \Log::info('Dark logo found: ' . ($setting['val'] ?? 'no value'));
+                    $darkLogo = $this->uploadToSpaces($setting['val'], 'logos');
+                    if ($darkLogo) {
+                        $filename = extractFileNameFromUrl($darkLogo, 'logos');
+                        $setting['val'] = 'img/logo/' . $filename;
+                    }
                 }
-            }
-            if (isset($setting['name']) && $setting['name'] === 'favicon') {
-                \Log::info('Favicon found: ' . ($setting['val'] ?? 'no value'));
-                $favicon = $this->uploadToSpaces($setting['val'], 'logos');
-                if ($favicon) {
-                    $filename = extractFileNameFromUrl($favicon, 'logos');
-                    $setting['val'] = 'img/logo/' . $filename;
+                if (isset($setting['name']) && $setting['name'] === 'favicon') {
+                    \Log::info('Favicon found: ' . ($setting['val'] ?? 'no value'));
+                    $favicon = $this->uploadToSpaces($setting['val'], 'logos');
+                    if ($favicon) {
+                        $filename = extractFileNameFromUrl($favicon, 'logos');
+                        $setting['val'] = 'img/logo/' . $filename;
+                    }
                 }
-            }
-            if (isset($setting['name']) && $setting['name'] === 'loader_gif') {
-                \Log::info('Loader GIF found: ' . ($setting['val'] ?? 'no value'));
-                $loaderGif = $this->uploadToSpaces($setting['val'], 'logos');
-                if ($loaderGif) {
-                    $filename = extractFileNameFromUrl($loaderGif, 'logos');
-                    $setting['val'] = 'img/logo/' . $filename;
+                if (isset($setting['name']) && $setting['name'] === 'loader_gif') {
+                    \Log::info('Loader GIF found: ' . ($setting['val'] ?? 'no value'));
+                    $loaderGif = $this->uploadToSpaces($setting['val'], 'logos');
+                    if ($loaderGif) {
+                        $filename = extractFileNameFromUrl($loaderGif, 'logos');
+                        $setting['val'] = 'img/logo/' . $filename;
+                    }
                 }
+
+                $setting = Setting::create($setting);
             }
-           
-            $setting = Setting::create($setting);
         }
     }
-    }
-    
+
 
     private function uploadToSpaces($publicPath, $pageType)
     {
-  
+
         $localFilePath = public_path($publicPath);
         $remoteFilePath = $pageType . '/image/' . basename($publicPath);
         if (file_exists($localFilePath)) {
