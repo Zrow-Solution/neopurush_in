@@ -17,13 +17,12 @@ class SettingController extends Controller
     public function appConfiguraton(Request $request)
     {
         $header = request()->headers->all();
-        $device_type = !empty($header['device-type'])? $header['device-type'][0] : []; //for tv
+        $device_type = !empty($header['device-type']) ? $header['device-type'][0] : []; //for tv
         $settings = Setting::all()->pluck('val', 'name');
 
         $response = [];
         // Define the specific names you want to include
-        $specificNames = ['app_name', 'footer_text', 'primary','razorpay_secretkey', 'razorpay_publickey','payu_saltkey',
-            'payu_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code','cinet_siteid','cinet_api_key','cinet_Secret_key','sadad_Sadadkey','sadad_id_key','sadad_Domain','airtel_money_secretkey','airtel_money_client_id','phonepe_App_id','phonepe_Merchant_id','phonepe_salt_key','phonepe_salt_index','midtrans_client_id','midtrans_server_key','iap_entitlement_id','iap_apple_api_key','iap_google_api_key'];
+        $specificNames = ['app_name', 'footer_text', 'primary', 'razorpay_secretkey', 'razorpay_publickey', 'payu_saltkey', 'sabpaisa_merchant', 'sabpaisa_api_key', 'sabpaisa_secret_key', 'payu_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code', 'cinet_siteid', 'cinet_api_key', 'cinet_Secret_key', 'sadad_Sadadkey', 'sadad_id_key', 'sadad_Domain', 'airtel_money_secretkey', 'airtel_money_client_id', 'phonepe_App_id', 'phonepe_Merchant_id', 'phonepe_salt_key', 'phonepe_salt_index', 'midtrans_client_id', 'midtrans_server_key', 'iap_entitlement_id', 'iap_apple_api_key', 'iap_google_api_key'];
 
         foreach ($settings as $name => $value) {
             if (in_array($name, $specificNames)) {
@@ -63,6 +62,13 @@ class SettingController extends Controller
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
+                } elseif (strpos($name, 'sabpaisa_') === 0 && $request->is_authenticated == 1 && $settings['sabpaisa_payment_method'] == 1) {
+                    $nestedKey = 'sabpaisa_pay';
+                    $nestedName = str_replace('', 'sabpaisa_', $name);
+                    if (!isset($response[$nestedKey])) {
+                        $response[$nestedKey] = [];
+                    }
+                    $response[$nestedKey][$nestedName] = $value;
                 } elseif (strpos($name, 'flutterwave_') === 0 && $settings['flutterwave_payment_method'] == 1) {
                     $nestedKey = 'flutterwave_pay';
                     $nestedName = str_replace('', 'flutterwave_', $name);
@@ -78,7 +84,7 @@ class SettingController extends Controller
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'cinet_') === 0 && $settings['cinet_payment_method'] == 1) {
+                } elseif (strpos($name, 'cinet_') === 0 && $settings['cinet_payment_method'] == 1) {
                     $nestedKey = 'cinet_pay';
                     $nestedName = str_replace('', 'cinet_', $name);
                     if (!isset($response[$nestedKey])) {
@@ -92,28 +98,28 @@ class SettingController extends Controller
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'sadad_') === 0 && $settings['sadad_payment_method'] == 1) {
+                } elseif (strpos($name, 'sadad_') === 0 && $settings['sadad_payment_method'] == 1) {
                     $nestedKey = 'sadad_pay';
                     $nestedName = str_replace('', 'sadad_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'airtel_') === 0 && $settings['airtel_payment_method'] == 1) {
+                } elseif (strpos($name, 'airtel_') === 0 && $settings['airtel_payment_method'] == 1) {
                     $nestedKey = 'airtel_pay';
                     $nestedName = str_replace('', 'airtel_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'phonepe_') === 0 && $settings['phonepe_payment_method'] == 1) {
+                } elseif (strpos($name, 'phonepe_') === 0 && $settings['phonepe_payment_method'] == 1) {
                     $nestedKey = 'phonepe_pay';
                     $nestedName = str_replace('', 'phonepe_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'midtrans_') === 0 && $settings['midtrans_payment_method'] == 1) {
+                } elseif (strpos($name, 'midtrans_') === 0 && $settings['midtrans_payment_method'] == 1) {
                     $nestedKey = 'midtrans_pay';
                     $nestedName = str_replace('', 'midtrans_', $name);
                     if (!isset($response[$nestedKey])) {
@@ -132,12 +138,14 @@ class SettingController extends Controller
                     $response[$name] = $value;
                 } elseif (!strpos($name, 'rocketpay_') === 0) {
                     $response[$name] = $value;
+                } elseif (!strpos($name, 'sabpaisa_') === 0) {
+                    $response[$name] = $value;
                 }
             }
         }
 
         // Fetch currency data
-        $currency = Currency::where('is_primary',1)->first();
+        $currency = Currency::where('is_primary', 1)->first();
 
         $currencyData = null;
         if ($currency) {
@@ -154,12 +162,12 @@ class SettingController extends Controller
         }
 
         $taxes = Tax::active()->get();
-        $ads_val= MobileSetting::where('slug', 'banner')->first();
-        $rate_our_app= MobileSetting::where('slug', 'rate-our-app')->first();
-        $ads_val= MobileSetting::where('slug', 'banner')->first();
-        $continue_watch= MobileSetting::where('slug', 'continue-watching')->first();
-        $VideoCast= PlanLimitation::where('slug','video-cast')->first();
-        $downloadOption= PlanLimitation::where('slug','download-status')->first();
+        $ads_val = MobileSetting::where('slug', 'banner')->first();
+        $rate_our_app = MobileSetting::where('slug', 'rate-our-app')->first();
+        $ads_val = MobileSetting::where('slug', 'banner')->first();
+        $continue_watch = MobileSetting::where('slug', 'continue-watching')->first();
+        $VideoCast = PlanLimitation::where('slug', 'video-cast')->first();
+        $downloadOption = PlanLimitation::where('slug', 'download-status')->first();
 
 
         // if (isset($settings['isForceUpdate']) && isset($settings['version_code'])) {
@@ -171,12 +179,12 @@ class SettingController extends Controller
 
         //     $response['version_code'] = 0;
         // }
-        if(!empty($request->user_id)){
-            $getDeviceTypeData = Subscription::checkPlanSupportDevice($request->user_id , $device_type);
+        if (!empty($request->user_id)) {
+            $getDeviceTypeData = Subscription::checkPlanSupportDevice($request->user_id, $device_type);
             $deviceTypeResponse = json_decode($getDeviceTypeData->getContent(), true);
         }
-        if(isset($settings['mobile_app']) && $settings['mobile_app']== 1){
-           $mobileAppVersion['mobile_app_versions'] = [
+        if (isset($settings['mobile_app']) && $settings['mobile_app'] == 1) {
+            $mobileAppVersion['mobile_app_versions'] = [
                 'android' => [
                     'minimum_required_version' => $settings['android_minimum_required_version'] ?? null,
                     'latest_version' => $settings['android_latest_version'] ?? null,
@@ -189,8 +197,8 @@ class SettingController extends Controller
         }
 
 
-        if(isset($settings['tv_app']) && $settings['tv_app']== 1){
-           $response['tv_app_versions'] = [
+        if (isset($settings['tv_app']) && $settings['tv_app'] == 1) {
+            $response['tv_app_versions'] = [
                 'android_tv' => [
                     'minimum_required_version' => $settings['android_tv_minimum_required_version'] ?? null,
                     'latest_version' => $settings['android_tv_latest_version'] ?? null,
@@ -237,21 +245,21 @@ class SettingController extends Controller
 
             $response['is_login'] = $device ? 1 : 0;
         }
-        if(!empty($request->user_id)){
+        if (!empty($request->user_id)) {
             $response['is_device_supported'] = $deviceTypeResponse['isDeviceSupported'];
         }
         return response()->json($response);
     }
-     public function appConfiguratonV3(Request $request)
+    public function appConfiguratonV3(Request $request)
     {
         $header = request()->headers->all();
-        $device_type = !empty($header['device-type'])? $header['device-type'][0] : []; //for tv
+        $device_type = !empty($header['device-type']) ? $header['device-type'][0] : []; //for tv
         $settings = Setting::all()->pluck('val', 'name');
 
         $response = [];
 
         // Fetch currency data
-        $currency = Currency::where('is_primary',1)->first();
+        $currency = Currency::where('is_primary', 1)->first();
 
         $currencyData = null;
         if ($currency) {
@@ -267,13 +275,13 @@ class SettingController extends Controller
             ];
         }
 
-        $taxes = Tax::select('id','title','type','value','status')->active()->get()->makeHidden(['feature_image']);
-        $ads_val= MobileSetting::where('slug', 'banner')->first();
-        $rate_our_app= MobileSetting::where('slug', 'rate-our-app')->first();
-        $ads_val= MobileSetting::where('slug', 'banner')->first();
-        $continue_watch= MobileSetting::where('slug', 'continue-watching')->first();
-        $VideoCast= PlanLimitation::where('slug','video-cast')->first();
-        $downloadOption= PlanLimitation::where('slug','download-status')->first();
+        $taxes = Tax::select('id', 'title', 'type', 'value', 'status')->active()->get()->makeHidden(['feature_image']);
+        $ads_val = MobileSetting::where('slug', 'banner')->first();
+        $rate_our_app = MobileSetting::where('slug', 'rate-our-app')->first();
+        $ads_val = MobileSetting::where('slug', 'banner')->first();
+        $continue_watch = MobileSetting::where('slug', 'continue-watching')->first();
+        $VideoCast = PlanLimitation::where('slug', 'video-cast')->first();
+        $downloadOption = PlanLimitation::where('slug', 'download-status')->first();
 
 
         // if (isset($settings['isForceUpdate']) && isset($settings['version_code'])) {
@@ -285,12 +293,12 @@ class SettingController extends Controller
 
         //     $response['version_code'] = 0;
         // }
-        if(!empty($request->user_id)){
-            $getDeviceTypeData = Subscription::checkPlanSupportDevice($request->user_id , $device_type);
+        if (!empty($request->user_id)) {
+            $getDeviceTypeData = Subscription::checkPlanSupportDevice($request->user_id, $device_type);
             $deviceTypeResponse = json_decode($getDeviceTypeData->getContent(), true);
         }
-        if(isset($settings['mobile_app']) && $settings['mobile_app']== 1){
-           $mobileAppVersion['mobile_app_versions'] = [
+        if (isset($settings['mobile_app']) && $settings['mobile_app'] == 1) {
+            $mobileAppVersion['mobile_app_versions'] = [
                 'android' => [
                     'minimum_required_version' => $settings['android_minimum_required_version'] ?? null,
                     'latest_version' => $settings['android_latest_version'] ?? null,
@@ -303,8 +311,8 @@ class SettingController extends Controller
         }
 
 
-        if(isset($settings['tv_app']) && $settings['tv_app']== 1){
-           $response['tv_app_versions'] = [
+        if (isset($settings['tv_app']) && $settings['tv_app'] == 1) {
+            $response['tv_app_versions'] = [
                 'android_tv' => [
                     'minimum_required_version' => $settings['android_tv_minimum_required_version'] ?? null,
                     'latest_version' => $settings['android_tv_latest_version'] ?? null,
@@ -313,15 +321,15 @@ class SettingController extends Controller
         }
 
         $bannerIds = [
-            'ios_banner_ad_id' => isset($settings['ios_banner_id'] ) ? $settings['ios_banner_id'] : null,
-            'android_banner_ad_id' => isset($settings['banner_ad_id'] )? $settings['banner_ad_id'] : null
+            'ios_banner_ad_id' => isset($settings['ios_banner_id']) ? $settings['ios_banner_id'] : null,
+            'android_banner_ad_id' => isset($settings['banner_ad_id']) ? $settings['banner_ad_id'] : null
         ];
         $application_url =  [
-            'mobile_app' =>[
+            'mobile_app' => [
                 'playstore_url' => $settings['android_url'] ?? "",
                 'appStore_url' => $settings['ios_url'] ?? "",
             ],
-             'tv_app' => [
+            'tv_app' => [
                 'playstore_url'  => $settings['android_tv_url'] ?? "",
             ]
         ];
@@ -369,8 +377,8 @@ class SettingController extends Controller
 
             $response['is_login'] = $device ? 1 : 0;
         }
-        if(!empty($request->user_id)){
-            $response['is_device_supported'] = $deviceTypeResponse['isDeviceSupported'] == true ? 1 : 0 ;
+        if (!empty($request->user_id)) {
+            $response['is_device_supported'] = $deviceTypeResponse['isDeviceSupported'] == true ? 1 : 0;
         }
         return response()->json($response);
     }
@@ -383,14 +391,15 @@ class SettingController extends Controller
         return $settings;
     }
 
-    public function getPaymentMethods(Request $request){
+    public function getPaymentMethods(Request $request)
+    {
 
 
-       $settings = Setting::orderBy('id', 'desc')->pluck('val', 'name');
-       
+        $settings = Setting::orderBy('id', 'desc')->pluck('val', 'name');
+
         $response = [];
         // Define the specific names you want to include
-        $specificNames = ['app_name', 'footer_text', 'primary', 'payu_saltkey', 'payu_publickey','cashfree_secretkey', 'cashfree_publickey','razorpay_secretkey', 'razorpay_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code','cinet_siteid','cinet_api_key','cinet_Secret_key','sadad_Sadadkey','sadad_id_key','sadad_Domain','airtel_money_secretkey','airtel_money_client_id','phonepe_App_id','phonepe_Merchant_id','phonepe_salt_key','phonepe_salt_index','midtrans_client_id','midtrans_server_key','iap_entitlement_id','iap_apple_api_key','iap_google_api_key'];
+        $specificNames = ['app_name', 'sabpaisa_merchant', 'sabpaisa_api_key', 'sabpaisa_secret_key', 'footer_text', 'primary', 'payu_saltkey', 'payu_publickey', 'cashfree_secretkey', 'cashfree_publickey', 'razorpay_secretkey', 'razorpay_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code', 'cinet_siteid', 'cinet_api_key', 'cinet_Secret_key', 'sadad_Sadadkey', 'sadad_id_key', 'sadad_Domain', 'airtel_money_secretkey', 'airtel_money_client_id', 'phonepe_App_id', 'phonepe_Merchant_id', 'phonepe_salt_key', 'phonepe_salt_index', 'midtrans_client_id', 'midtrans_server_key', 'iap_entitlement_id', 'iap_apple_api_key', 'iap_google_api_key'];
 
         foreach ($settings as $name => $value) {
             if (in_array($name, $specificNames)) {
@@ -416,7 +425,7 @@ class SettingController extends Controller
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                  } elseif (strpos($name, 'rocketpay_') === 0 && $settings['rocketpay_payment_method'] == 1) {
+                } elseif (strpos($name, 'rocketpay_') === 0 && $settings['rocketpay_payment_method'] == 1) {
                     $nestedKey = 'rocketpay_pay';
                     $nestedName = str_replace('', 'rocketpay_', $name);
                     if (!isset($response[$nestedKey])) {
@@ -426,6 +435,13 @@ class SettingController extends Controller
                 } elseif (strpos($name, 'paystack_') === 0 && $settings['paystack_payment_method'] == 1) {
                     $nestedKey = 'paystack_pay';
                     $nestedName = str_replace('', 'paystack_', $name);
+                    if (!isset($response[$nestedKey])) {
+                        $response[$nestedKey] = [];
+                    }
+                    $response[$nestedKey][$nestedName] = $value;
+                } elseif (strpos($name, 'sabpaisa_') === 0 && $settings['sabpaisa_payment_method'] == 1) {
+                    $nestedKey = 'sabpaisa_pay';
+                    $nestedName = str_replace('', 'sabpaisa_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
@@ -458,43 +474,42 @@ class SettingController extends Controller
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-
-                }elseif (strpos($name, 'cinet_') === 0 && $settings['cinet_payment_method'] == 1) {
+                } elseif (strpos($name, 'cinet_') === 0 && $settings['cinet_payment_method'] == 1) {
                     $nestedKey = 'cinet_pay';
                     $nestedName = str_replace('', 'cinet_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'sadad_') === 0 && $settings['sadad_payment_method'] == 1) {
+                } elseif (strpos($name, 'sadad_') === 0 && $settings['sadad_payment_method'] == 1) {
                     $nestedKey = 'sadad_pay';
                     $nestedName = str_replace('', 'sadad_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'airtel_') === 0 && $settings['airtel_payment_method'] == 1) {
+                } elseif (strpos($name, 'airtel_') === 0 && $settings['airtel_payment_method'] == 1) {
                     $nestedKey = 'airtel_pay';
                     $nestedName = str_replace('', 'airtel_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'phonepe_') === 0 && $settings['phonepe_payment_method'] == 1) {
+                } elseif (strpos($name, 'phonepe_') === 0 && $settings['phonepe_payment_method'] == 1) {
                     $nestedKey = 'phonepe_pay';
                     $nestedName = str_replace('', 'phonepe_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'midtrans_') === 0 && $settings['midtrans_payment_method'] == 1) {
+                } elseif (strpos($name, 'midtrans_') === 0 && $settings['midtrans_payment_method'] == 1) {
                     $nestedKey = 'midtrans_pay';
                     $nestedName = str_replace('', 'midtrans_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
                     $response[$nestedKey][$nestedName] = $value;
-                }elseif (strpos($name, 'iap_') === 0 && ($settings['iap_payment_method'] ?? 0) == 1) {
+                } elseif (strpos($name, 'iap_') === 0 && ($settings['iap_payment_method'] ?? 0) == 1) {
                     $nestedKey = 'in_app_purchase';
                     $nestedName = str_replace('iap_', '', $name); // remove prefix
 
@@ -516,6 +531,8 @@ class SettingController extends Controller
                     $response[$name] = $value;
                 } elseif (!strpos($name, 'rocketpay_') === 0) {
                     $response[$name] = $value;
+                } elseif (!strpos($name, 'sabpaisa_') === 0) {
+                    $response[$name] = $value;
                 } elseif (!strpos($name, 'cashfree__') === 0) {
                     $response[$name] = $value;
                 }
@@ -524,7 +541,7 @@ class SettingController extends Controller
         $result = [
             'status' => true,
             'message' => 'Payment Methods',
-            'data'=> $response
+            'data' => $response
         ];
         return response()->json($result);
     }

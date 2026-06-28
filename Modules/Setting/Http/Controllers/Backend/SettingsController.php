@@ -192,6 +192,10 @@ class SettingsController extends Controller
             'payu_payment_method',
             'payu_saltkey',
             'payu_publickey',
+            'sabpaisa_payment_method',
+            'sabpaisa_merchant',
+            'sabpaisa_api_key',
+            'sabpaisa_secret_key',
             'cashfree_payment_method',
             'cashfree_secretkey',
             'cashfree_publickey',
@@ -285,8 +289,6 @@ class SettingsController extends Controller
         $message = __('messages.data_reset');
 
         return response()->json(['message' => $message, 'status' => true], 200);
-
-
     }
 
 
@@ -352,7 +354,6 @@ class SettingsController extends Controller
 
         // Redirect back with success message
         return response()->json(['message' => $message, 'status' => true], 200);
-
     }
 
     public function datareset()

@@ -6,7 +6,6 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use DB;
 use Artisan;
-
 class Kernel extends ConsoleKernel
 {
     protected $commands = [
@@ -23,9 +22,9 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->call(function () {
-            \Artisan::call('rocketpay:billing');
-        })->everyFiveMinutes();
-
+        	\Artisan::call('rocketpay:billing');
+		})->everyFiveMinutes();
+      	
         $schedule->call(function () {
             DB::table('debug_logs')
                 ->where('created_at', '<', now()->subHour())
@@ -35,7 +34,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('queue:work --tries=3 --stop-when-empty')->withoutOverlapping();
 
         // $schedule->command('rocketpay:billing')->everyMinute();
-
+        
         // Notification commands - run daily
         $schedule->command('subscriptions:notify')->dailyAt('09:00')->description('Send subscription expiry reminders');
         $schedule->command('reminder:notify')->dailyAt('10:00')->description('Send upcoming content reminders');
@@ -55,7 +54,7 @@ class Kernel extends ConsoleKernel
      */
     protected function commands()
     {
-        $this->load(__DIR__ . '/Commands');
+        $this->load(__DIR__.'/Commands');
 
         require base_path('routes/console.php');
     }

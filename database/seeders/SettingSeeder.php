@@ -1271,6 +1271,62 @@ class SettingSeeder extends Seeder
                 'updated_at' => '2024-08-08 10:38:37',
                 'deleted_at' => NULL,
             ),
+            88 =>
+            array(
+                'id' => 16,
+                'name' => 'sabpaisa_payment_method',
+                'val' => '1',
+                'type' => 'sabpaisaPayment',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
+            89 =>
+            array(
+                'id' => 17,
+                'name' => 'sabpaisa_secret_key',
+                'val' => '',
+                'type' => 'sabpaisa_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
+            90 =>
+            array(
+                'id' => 18,
+                'name' => 'sabpaisa_api_key',
+                'val' => '',
+                'type' => 'sabpaisa_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
+            91 =>
+            array(
+                'id' => 18,
+                'name' => 'sabpaisa_merchant',
+                'val' => '',
+                'type' => 'sabpaisa_payment_method',
+                'datatype' => NULL,
+                'created_by' => 2,
+                'updated_by' => 2,
+                'deleted_by' => NULL,
+                'created_at' => '2024-08-08 10:38:37',
+                'updated_at' => '2024-08-08 10:38:37',
+                'deleted_at' => NULL,
+            ),
         ));
         $sourceFilePath = base_path('public/dummy-images/json-file/streamit-laravel-flutter-firebase-adminsdk-czzah-2c84a7b029.json');
         $destinationPath = storage_path('app/data/streamit-laravel-flutter-firebase-adminsdk-czzah-2c84a7b029.json');

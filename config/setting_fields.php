@@ -88,7 +88,8 @@ return [
                 'class' => '', // any class for input
                 'value' => 'https://twitter.com/iqonicdesign', // default value if you want
                 'datatype' => 'bussiness',
-            ], [
+            ],
+            [
                 'type' => 'text', // input fields type
                 'data' => 'bussiness', // data type, string, int, boolean
                 'name' => 'instagram_url', // unique name for field
@@ -97,7 +98,8 @@ return [
                 'class' => '', // any class for input
                 'value' => 'https://www.instagram.com/iqonicdesign', // default value if you want
                 'datatype' => 'bussiness',
-            ], [
+            ],
+            [
                 'type' => 'text', // input fields type
                 'data' => 'bussiness', // data type, string, int, boolean
                 'name' => 'youtube_url', // unique name for field
@@ -389,7 +391,7 @@ return [
                 'value' => '10', // default value if you want
                 'datatype' => 'misc',
             ],
-             [
+            [
                 'type' => 'text', // input fields type
                 'data' => 'misc', // data type, string, int, boolean
                 'name' => 'default_time_format', // unique name for field
@@ -440,46 +442,46 @@ return [
     ],
 
     'notificationconfig' => [
-    'title' => 'Notification Configuration',
-    'desc' => 'Notification settings for various features',
-    'icon' => 'fas fa-bell',
+        'title' => 'Notification Configuration',
+        'desc' => 'Notification settings for various features',
+        'icon' => 'fas fa-bell',
 
-    'elements' => [
+        'elements' => [
 
-        [
-            'type' => 'number', // input fields type
-            'data' => 'notificationconfig', // data type, string, int, boolean
-            'name' => 'expiry_plan', // unique name for field
-            'label' => 'Expiry Plan', // you know what label it is
-            'rules' => 'required|integer|min:0', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '1', // default value if you want
-            'datatype' => 'notificationconfig',
-        ],
+            [
+                'type' => 'number', // input fields type
+                'data' => 'notificationconfig', // data type, string, int, boolean
+                'name' => 'expiry_plan', // unique name for field
+                'label' => 'Expiry Plan', // you know what label it is
+                'rules' => 'required|integer|min:0', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '1', // default value if you want
+                'datatype' => 'notificationconfig',
+            ],
 
-        [
-            'type' => 'number', // input fields type
-            'data' => 'notificationconfig', // data type, string, int, boolean
-            'name' => 'upcoming', // unique name for field
-            'label' => 'Upcoming', // you know what label it is
-            'rules' => 'required|integer|min:0', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '1', // default value if you want
-            'datatype' => 'notificationconfig',
-        ],
+            [
+                'type' => 'number', // input fields type
+                'data' => 'notificationconfig', // data type, string, int, boolean
+                'name' => 'upcoming', // unique name for field
+                'label' => 'Upcoming', // you know what label it is
+                'rules' => 'required|integer|min:0', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '1', // default value if you want
+                'datatype' => 'notificationconfig',
+            ],
 
-        [
-            'type' => 'number', // input fields type
-            'data' => 'notificationconfig', // data type, string, int, boolean
-            'name' => 'continue_watch', // unique name for field
-            'label' => 'Continue Watch', // you know what label it is
-            'rules' => 'required|integer|min:0', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '1', // default value if you want
-            'datatype' => 'notificationconfig',
+            [
+                'type' => 'number', // input fields type
+                'data' => 'notificationconfig', // data type, string, int, boolean
+                'name' => 'continue_watch', // unique name for field
+                'label' => 'Continue Watch', // you know what label it is
+                'rules' => 'required|integer|min:0', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '1', // default value if you want
+                'datatype' => 'notificationconfig',
+            ],
         ],
     ],
-],
 
     'analytics' => [
         'title' => 'Analytics',
@@ -728,7 +730,7 @@ return [
                 'value' => '',
                 'help' => 'Enter URL for Android app if applicable.',
             ],
-             [
+            [
                 'type' => 'text',
                 'data' => 'appconfig',
                 'name' => 'android_tv_url',
@@ -830,7 +832,7 @@ return [
                 'value' => '0',
                 'help' => 'Force users to update the app.',
             ],
-             [
+            [
                 'type' => 'checkbox',
                 'data' => 'appconfig',
                 'name' => 'force_update_tv_app',
@@ -840,7 +842,7 @@ return [
                 'value' => '0',
                 'help' => 'Force users to update the app.',
             ],
-              [
+            [
                 'type' => 'checkbox',
                 'data' => 'appconfig',
                 'name' => 'mobile_app',
@@ -850,7 +852,7 @@ return [
                 'value' => '0',
                 'help' => 'Enable version control and force update settings for mobile applications.',
             ],
-               [
+            [
                 'type'  => 'text',
                 'data'  => 'appconfig',
                 'name'  => 'android_minimum_required_version',
@@ -859,7 +861,8 @@ return [
                 'class' => '',
                 'value' => '',
                 'help'  => 'Enter the minimum Android app version required to continue using the app.',
-             ],[
+            ],
+            [
                 'type' => 'text',
                 'data' => 'appconfig',
                 'name' => 'android_latest_version',
@@ -870,7 +873,7 @@ return [
                 'help' => 'Enter the latest available Android app version on the Play Store.',
 
             ],
-             [
+            [
                 'type'  => 'text',
                 'data'  => 'appconfig',
                 'name'  => 'ios_minimum_required_version',
@@ -879,7 +882,8 @@ return [
                 'class' => '',
                 'value' => '',
                 'help'  => 'Enter the minimum ios app version required to continue using the app.',
-             ],[
+            ],
+            [
                 'type' => 'text',
                 'data' => 'appconfig',
                 'name' => 'ios_latest_version',
@@ -889,7 +893,7 @@ return [
                 'value' => '',
                 'help' => 'Enter the latest available ios app version on the apple Store.',
             ],
-              [
+            [
                 'type' => 'checkbox',
                 'data' => 'appconfig',
                 'name' => 'tv_app',
@@ -899,7 +903,7 @@ return [
                 'value' => '0',
                 'help' => 'Enable version control and force update settings for tv applications.',
             ],
-               [
+            [
                 'type'  => 'text',
                 'data'  => 'appconfig',
                 'name'  => 'android_tv_minimum_required_version',
@@ -908,7 +912,8 @@ return [
                 'class' => '',
                 'value' => '',
                 'help'  => 'Enter the minimum Android tv app version required to continue using the app.',
-             ],[
+            ],
+            [
                 'type' => 'text',
                 'data' => 'appconfig',
                 'name' => 'android_tv_latest_version',
@@ -1230,6 +1235,47 @@ return [
                 'value' => '', // default value if you want
                 'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
             ],
+            // Sab Paisa
+            [
+                'type' => 'checkbox', // input fields type
+                'data' => 'sabpaisa_payment_method', // data type, string, int, boolean
+                'name' => 'sabpaisa_payment_method', // unique name for field
+                'label' => 'Is Type', // you know what label it is
+                'rules' => '', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '0', // default value if you want
+
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'sabpaisa_payment_method', // data type, string, int, boolean
+                'name' => 'sabpaisa_merchant', // unique name for field
+                'label' => 'paymentcinet', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'sabpaisa_payment_method', // data type, string, int, boolean
+                'name' => 'sabpaisa_api_key', // unique name for field
+                'label' => 'paymentcinet', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'sabpaisa_payment_method', // data type, string, int, boolean
+                'name' => 'sabpaisa_secret_key', // unique name for field
+                'label' => 'paymentcinet', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
             [
                 'type' => 'checkbox', // input fields type
                 'data' => 'rocketpayPayment', // data type, string, int, boolean
@@ -1401,8 +1447,8 @@ return [
                 'value' => '', // default value if you want
                 'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
             ],
-         // Cashfree
-          [
+            // Cashfree
+            [
                 'type' => 'checkbox', // input fields type
                 'data' => 'cashfreePayment', // data type, string, int, boolean
                 'name' => 'cashfree_payment_method', // unique name for field
@@ -1505,127 +1551,127 @@ return [
                 'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
             ],
 
-        //phonepe
-        [
-            'type' => 'checkbox', // input fields type
-            'data' => 'phonepepayment', // data type, string, int, boolean
-            'name' => 'phonepe_payment_method', // unique name for field
-            'label' => 'Is Type', // you know what label it is
-            'rules' => '', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '0', // default value if you want
+            //phonepe
+            [
+                'type' => 'checkbox', // input fields type
+                'data' => 'phonepepayment', // data type, string, int, boolean
+                'name' => 'phonepe_payment_method', // unique name for field
+                'label' => 'Is Type', // you know what label it is
+                'rules' => '', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '0', // default value if you want
 
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'phonepe_payment_method', // data type, string, int, boolean
-            'name' => 'phonepe_App_id', // unique name for field
-            'label' => 'phonepepayment', // you know what label it is
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'phonepe_payment_method', // data type, string, int, boolean
-            'name' => 'phonepe_Merchant_id', // unique name for field
-            'label' => 'phonepepayment', // you know what label it is
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'phonepe_payment_method', // data type, string, int, boolean
-            'name' => 'phonepe_salt_key', // unique name for field
-            'label' => 'phonepepayment', // you know what label it is
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'phonepe_payment_method', // data type, string, int, boolean
-            'name' => 'phonepe_salt_index', // unique name for field
-            'label' => 'phonepepayment', // you know what label it is
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
-        ],
-        //min
-        [
-            'type' => 'checkbox', // input fields type
-            'data' => 'midtranspayment', // data type, string, int, boolean
-            'name' => 'midtrans_payment_method', // unique name for field
-            'label' => 'Is Type', // you know what label it is
-            'rules' => '', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '0', // default value if you want
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'phonepe_payment_method', // data type, string, int, boolean
+                'name' => 'phonepe_App_id', // unique name for field
+                'label' => 'phonepepayment', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'phonepe_payment_method', // data type, string, int, boolean
+                'name' => 'phonepe_Merchant_id', // unique name for field
+                'label' => 'phonepepayment', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'phonepe_payment_method', // data type, string, int, boolean
+                'name' => 'phonepe_salt_key', // unique name for field
+                'label' => 'phonepepayment', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'phonepe_payment_method', // data type, string, int, boolean
+                'name' => 'phonepe_salt_index', // unique name for field
+                'label' => 'phonepepayment', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            //min
+            [
+                'type' => 'checkbox', // input fields type
+                'data' => 'midtranspayment', // data type, string, int, boolean
+                'name' => 'midtrans_payment_method', // unique name for field
+                'label' => 'Is Type', // you know what label it is
+                'rules' => '', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '0', // default value if you want
 
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'midtrans_payment_method', // data type, string, int, boolean
-            'name' => 'midtrans_client_id', // unique name for field
-            'label' => 'midtranspayment', // you know what label it is
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
-        ],
-         [
-            'type' => 'text', // input fields type
-            'data' => 'midtrans_payment_method', // data type, string, int, boolean
-            'name' => 'midtrans_server_key', // unique name for field
-            'label' => 'midtranspayment', // you know what label it is
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
-        ],
-        [
-            'type' => 'checkbox', // input fields type
-            'data' => 'inapppurchase', // data type, string, int, boolean
-            'name' => 'iap_payment_method', // unique name for field
-            'label' => 'In App Purchase', // label for the field
-            'rules' => '', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '0', // default value if you want
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'iap_entitlement_id', // data type, string, int, boolean
-            'name' => 'iap_entitlement_id', // unique name for field
-            'label' => 'Entertainment ID', // label for the field
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Enter the Entitlement ID for the In App Purchase.', // Help text for the input field
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'iap_apple_api_key', // data type, string, int, boolean
-            'name' => 'iap_apple_api_key', // unique name for field
-            'label' => 'Apple API Key', // label for the field
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Enter the Apple API Key for the In App Purchase.', // Help text for the input field
-        ],
-        [
-            'type' => 'text', // input fields type
-            'data' => 'iap_google_api_key', // data type, string, int, boolean
-            'name' => 'iap_google_api_key', // unique name for field
-            'label' => 'Google API Key', // label for the field
-            'rules' => 'required|max:191', // validation rule of laravel
-            'class' => '', // any class for input
-            'value' => '', // default value if you want
-            'help' => 'Enter the Google API Key for the In App Purchase.', // Help text for the input field
-        ],
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'midtrans_payment_method', // data type, string, int, boolean
+                'name' => 'midtrans_client_id', // unique name for field
+                'label' => 'midtranspayment', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'midtrans_payment_method', // data type, string, int, boolean
+                'name' => 'midtrans_server_key', // unique name for field
+                'label' => 'midtranspayment', // you know what label it is
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Paste the only the Measurement Id of Google Analytics stream.', // Help text for the input field.
+            ],
+            [
+                'type' => 'checkbox', // input fields type
+                'data' => 'inapppurchase', // data type, string, int, boolean
+                'name' => 'iap_payment_method', // unique name for field
+                'label' => 'In App Purchase', // label for the field
+                'rules' => '', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '0', // default value if you want
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'iap_entitlement_id', // data type, string, int, boolean
+                'name' => 'iap_entitlement_id', // unique name for field
+                'label' => 'Entertainment ID', // label for the field
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Enter the Entitlement ID for the In App Purchase.', // Help text for the input field
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'iap_apple_api_key', // data type, string, int, boolean
+                'name' => 'iap_apple_api_key', // unique name for field
+                'label' => 'Apple API Key', // label for the field
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Enter the Apple API Key for the In App Purchase.', // Help text for the input field
+            ],
+            [
+                'type' => 'text', // input fields type
+                'data' => 'iap_google_api_key', // data type, string, int, boolean
+                'name' => 'iap_google_api_key', // unique name for field
+                'label' => 'Google API Key', // label for the field
+                'rules' => 'required|max:191', // validation rule of laravel
+                'class' => '', // any class for input
+                'value' => '', // default value if you want
+                'help' => 'Enter the Google API Key for the In App Purchase.', // Help text for the input field
+            ],
 
 
         ],
@@ -1697,176 +1743,176 @@ return [
     ],
 
     'storageconfig' => [
-    'title' => 'Storage Settings',
-    'desc' => 'Configuration settings for AWS S3 storage.',
-    'icon' => 'fas fa-cloud',
+        'title' => 'Storage Settings',
+        'desc' => 'Configuration settings for AWS S3 storage.',
+        'icon' => 'fas fa-cloud',
 
-    'elements' => [
+        'elements' => [
 
-        [
-            'type' => 'checkbox', // input field type
-            'data' => 'storage_settings', // data type, boolean
-            'name' => 'local', // unique name for the field
-            'label' => 'Enable Local Storage', // label for the field
-            'rules' => 'boolean', // validation rules
-            'class' => '', // any class for input
-            'value' => 0, // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'checkbox', // input field type
-            'data' => 'storage_settings', // data type, boolean
-            'name' => 's3', // unique name for the field
-            'label' => 'Enable S3 Storage', // label for the field
-            'rules' => 'boolean', // validation rules
-            'class' => '', // any class for input
-            'value' => 0, // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'checkbox', // input field type
-            'data' => 'storage_settings', // data type, boolean
-            'name' => 'bunny', // unique name for the field
-            'label' => 'Enable Bunny CDN Storage', // label for the field
-            'rules' => 'boolean', // validation rules
-            'class' => '', // any class for input
-            'value' => 0, // default value
-            'datatype' => 'storageconfig',
-        ],
+            [
+                'type' => 'checkbox', // input field type
+                'data' => 'storage_settings', // data type, boolean
+                'name' => 'local', // unique name for the field
+                'label' => 'Enable Local Storage', // label for the field
+                'rules' => 'boolean', // validation rules
+                'class' => '', // any class for input
+                'value' => 0, // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'checkbox', // input field type
+                'data' => 'storage_settings', // data type, boolean
+                'name' => 's3', // unique name for the field
+                'label' => 'Enable S3 Storage', // label for the field
+                'rules' => 'boolean', // validation rules
+                'class' => '', // any class for input
+                'value' => 0, // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'checkbox', // input field type
+                'data' => 'storage_settings', // data type, boolean
+                'name' => 'bunny', // unique name for the field
+                'label' => 'Enable Bunny CDN Storage', // label for the field
+                'rules' => 'boolean', // validation rules
+                'class' => '', // any class for input
+                'value' => 0, // default value
+                'datatype' => 'storageconfig',
+            ],
 
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'aws_access_key', // unique name for the field
-            'label' => 'AWS Access Key ID', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'aws_secret_key', // unique name for the field
-            'label' => 'AWS Secret Access Key', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'aws_region', // unique name for the field
-            'label' => 'AWS Default Region', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'aws_bucket', // unique name for the field
-            'label' => 'AWS Bucket', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'select', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'aws_path_style', // unique name for the field
-            'label' => 'AWS Use Path Style Endpoint', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => 'false', // default value
-            'options' => ['false' => 'False', 'true' => 'True'], // select options
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_storage_zone', // unique name for the field
-            'label' => 'Bunny Storage Zone', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_api_key', // unique name for the field
-            'label' => 'Bunny API Key', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_cdn_url', // unique name for the field
-            'label' => 'Bunny CDN URL', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_region', // unique name for the field
-            'label' => 'Bunny Region', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_stream_api_key', // unique name for the field
-            'label' => 'Bunny Stream API Key', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_video_key', // unique name for the field
-            'label' => 'Bunny Video Key', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_cdn_hostname', // unique name for the field
-            'label' => 'Bunny CDN Hostname', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
-        ],
-        [
-            'type' => 'text', // input field type
-            'data' => 'storage_settings', // data type, string
-            'name' => 'bunny_stream_pull_zone', // unique name for the field
-            'label' => 'Bunny Stream Pull Zone', // label for the field
-            'rules' => '', // validation rules
-            'class' => '', // any class for input
-            'value' => '', // default value
-            'datatype' => 'storageconfig',
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'aws_access_key', // unique name for the field
+                'label' => 'AWS Access Key ID', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'aws_secret_key', // unique name for the field
+                'label' => 'AWS Secret Access Key', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'aws_region', // unique name for the field
+                'label' => 'AWS Default Region', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'aws_bucket', // unique name for the field
+                'label' => 'AWS Bucket', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'select', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'aws_path_style', // unique name for the field
+                'label' => 'AWS Use Path Style Endpoint', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => 'false', // default value
+                'options' => ['false' => 'False', 'true' => 'True'], // select options
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_storage_zone', // unique name for the field
+                'label' => 'Bunny Storage Zone', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_api_key', // unique name for the field
+                'label' => 'Bunny API Key', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_cdn_url', // unique name for the field
+                'label' => 'Bunny CDN URL', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_region', // unique name for the field
+                'label' => 'Bunny Region', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_stream_api_key', // unique name for the field
+                'label' => 'Bunny Stream API Key', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_video_key', // unique name for the field
+                'label' => 'Bunny Video Key', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_cdn_hostname', // unique name for the field
+                'label' => 'Bunny CDN Hostname', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
+            [
+                'type' => 'text', // input field type
+                'data' => 'storage_settings', // data type, string
+                'name' => 'bunny_stream_pull_zone', // unique name for the field
+                'label' => 'Bunny Stream Pull Zone', // label for the field
+                'rules' => '', // validation rules
+                'class' => '', // any class for input
+                'value' => '', // default value
+                'datatype' => 'storageconfig',
+            ],
         ],
     ],
-],
 
 
 

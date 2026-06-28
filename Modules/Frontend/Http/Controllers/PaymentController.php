@@ -83,6 +83,7 @@ class PaymentController extends Controller
             'paystack' => 'PaystackPayment',
             'paypal' => 'PayPalPayment',
             'payu' => 'PayUPayment',
+            'sabpaisa' => 'SabPaisaPayment',
             'zwitch' => 'ZwitchPayment',
             'flutterwave' => 'FlutterwavePayment',
             'rocketpay' => 'createRocketpayPayment',
@@ -166,6 +167,204 @@ class PaymentController extends Controller
         }
     }
 
+    public function SabPaisaPayment(Request $request)
+    {
+        // dd($request->all());
+        try {
+
+            // Gateway Credentials
+            $apiKey      = setting('sabpaisa_api_key');
+            $merchantId  = setting('sabpaisa_merchant');
+            $secretKey   = setting('sabpaisa_secret_key');
+            // Transaction Details
+            $merchantTxnId = 'ORD_' . time() . rand(1000, 9999);
+            $amount = (int)($request->price * 100);
+            $timestamp     = time();
+
+            $returnUrl = route('payment.success', [
+                'gateway'      => 'sabpaisa',
+                'plan_id'      => $request->plan_id,
+                'user_id'      => auth()->id(),
+            ]);
+
+            // Generate Checksum
+            $input = "{$merchantId}|{$merchantTxnId}|{$amount}|INR|{$timestamp}";
+            $checksum = hash_hmac('sha256', $input, $secretKey);
+
+            $payload = [
+                "merchantId"      => $merchantId,
+                "merchantTxnId"   => $merchantTxnId,
+                "amount"          => $amount,
+                "currency"        => "INR",
+                "customerName"    => auth()->user()->first_name,
+                "customerEmail"   => auth()->user()->email,
+                "customerPhone"   => auth()->user()->mobile,
+                "returnUrl"       => $returnUrl,
+                "checksum"        => $checksum,
+                "timestamp"       => $timestamp,
+            ];
+
+            $response = Http::withHeaders([
+                'X-Api-Key' => $apiKey,
+                'Content-Type' => 'application/json',
+            ])->post(
+                'https://staging-sb-merchant-api.sabpaisa.in/api/v2/payments',
+                $payload
+            );
+
+            // dd($response->body());
+
+            if (!$response->successful()) {
+
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Unable to create payment session.',
+                    'response' => $response->json()
+                ]);
+            }
+
+            $result = $response->json();
+            return response()->json([
+                'status' => true,
+                'redirect' => $result['checkoutUrl'] . '?clientSecret=' . $result['clientSecret']
+            ]);
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage()
+            ]);
+        }
+    }
+
+    public function SabPaisaPaymentApi(Request $request)
+    {
+        try {
+
+            // Gateway Credentials
+            $apiKey      = setting('sabpaisa_api_key');
+            $merchantId  = setting('sabpaisa_merchant');
+            $secretKey   = setting('sabpaisa_secret_key');
+
+            $user_id = $request->user_id;
+            $plan_id = $request->plan_id;
+            $price = $request->price;
+
+            $user = user::find($user_id);
+
+            // Transaction Details
+            $merchantTxnId = 'ORD_' . time() . rand(1000, 9999);
+            $amount = (int)($request->price * 100);
+            $timestamp     = time();
+
+            $returnUrl = url('/api/sabpaisa/success') .
+                '?user_id=' . $user_id .
+                '&plan_id=' . $plan_id;
+
+            // Generate Checksum
+            $input = "{$merchantId}|{$merchantTxnId}|{$amount}|INR|{$timestamp}";
+            $checksum = hash_hmac('sha256', $input, $secretKey);
+
+            $payload = [
+                "merchantId"      => $merchantId,
+                "merchantTxnId"   => $merchantTxnId,
+                "amount"          => $amount,
+                "currency"        => "INR",
+                "customerName"    => $user->first_name,
+                "customerEmail"   => $user->email,
+                "customerPhone"   => $user->mobile,
+                "returnUrl"       => $returnUrl,
+                "checksum"        => $checksum,
+                "timestamp"       => $timestamp,
+            ];
+
+            $response = Http::withHeaders([
+                'X-Api-Key' => $apiKey,
+                'Content-Type' => 'application/json',
+            ])->post(
+                'https://staging-sb-merchant-api.sabpaisa.in/api/v2/payments',
+                $payload
+            );
+
+            if (!$response->successful()) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Unable to create payment session.',
+                    'response' => $response->json()
+                ]);
+            }
+
+            $result = $response->json();
+            return response()->json([
+                'status' => true,
+                'redirect' => $result['checkoutUrl'] . '?clientSecret=' . $result['clientSecret']
+            ]);
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage()
+            ]);
+        }
+    }
+
+    public function SabPaisaSuccessApi(Request $request)
+    {
+        try {
+            $user_id = $request->query('user_id');
+            $plan_id = $request->query('plan_id');
+            $amount =  $request->paid_amount;
+            $transaction_id =  $request->transaction_id;
+
+            $user = User::findOrFail($user_id);
+            $plan = Plan::findOrFail($plan_id);
+
+            // deactivate old subscriptions
+            Subscription::where('user_id', $user->id)
+                ->where('status', 'active')
+                ->update(['status' => 'inactive']);
+
+            $start = now();
+            $end = $this->get_plan_expiration_date(
+                $start,
+                $plan->duration,
+                $plan->duration_value
+            );
+
+            $subscription = Subscription::create([
+                'plan_id'      => $plan->id,
+                'user_id'      => $user->id,
+                'start_date'   => $start,
+                'end_date'     => $end,
+                'status'       => 'active',
+                'amount'       => $amount,
+                'payment_id'   => $transaction_id,
+            ]);
+
+            SubscriptionTransactions::create([
+                'user_id'           => $user->id,
+                'amount'            => $amount,
+                'payment_type'      => 'sabpaisa',
+                'payment_status'    => 'paid',
+                'transaction_id'    => $transaction_id,
+                'subscriptions_id' => $subscription->id,
+            ]);
+
+            $user->update(['is_subscribe' => 1]);
+
+            return redirect()->away('neopurush://payment-success');
+
+            // return response()->json([
+            //     'status' => true,
+            //     'message' => 'Subscription activated successfully.',
+            // ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'error'   => $e->getMessage()
+            ], 500);
+        }
+    }
 
     protected function PayUPayment(Request $request)
     {
@@ -1284,6 +1483,8 @@ class PaymentController extends Controller
                 return $this->handleFlutterwaveSuccess($request);
             case 'payu':
                 return $this->handlePayUSuccess($request);
+            case 'sabpaisa':
+                return $this->handleSabPaisaSuccess($request);
             case 'cashfree':
                 return $this->handleCashfreeSuccess($request);
             case 'cinet':
@@ -1320,6 +1521,9 @@ class PaymentController extends Controller
             Log::info("Duplicate transaction skipped", ['txn' => $transaction_id]);
             return;
         }
+
+        //  REMOVE this (rocketpay me galat ho raha tha)
+        // Subscription::where('user_id', $user->id)->where('status', 'active')->update(['status' => 'inactive']);
 
         $plan = Plan::findOrFail($plan_id);
         $limitation_data = PlanlimitationMappingResource::collection($plan->planLimitation);
@@ -1461,6 +1665,28 @@ class PaymentController extends Controller
             'amount' => Currency::format($amount),
             'valid_until' => Carbon::parse($end_date)->format('Y-m-d'),
         ]);
+    }
+
+    protected function handleSabPaisaSuccess(Request $request)
+    {
+        try {
+
+            if (strtoupper($request->status) != 'SUCCESS') {
+                return redirect('/')->with('error', 'Payment Failed');
+            }
+
+            return $this->handlePaymentSuccess(
+                $request->plan_id,
+                $request->paid_amount,
+                'sabpaisa',
+                $request->transaction_id,
+                $request->promotion_id,
+                $request->user_id
+            );
+        } catch (\Exception $e) {
+
+            return redirect('/')->with('error', $e->getMessage());
+        }
     }
 
     protected function handlePayUSuccess(Request $request)

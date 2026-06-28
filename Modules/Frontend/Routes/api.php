@@ -47,7 +47,7 @@ Route::get('/transaction-history', [TransactionController::class, 'transactionHi
 Route::get('/check-episode-purchase', [TvShowController::class, 'checkEpisodePurchase'])->name('check.episode.purchase');
 Route::get('/check-movie-purchase', [TvShowController::class, 'checkMoviePurchase'])->name('check.movie.purchase');
 
-Route::post('/zwitch/payment-success',[PaymentController::class, 'zwitchPaymentSuccess']);
+Route::post('/zwitch/payment-success', [PaymentController::class, 'zwitchPaymentSuccess']);
 
 Route::post('/send-otp', [OTPController::class, 'sendOtp2'])->name('send.otp.custom');
 Route::post('/verify-otp', [OTPController::class, 'verifyOtp2'])->name('verify.otp.custom');
@@ -79,3 +79,6 @@ Route::prefix('rocketpay')->group(function () {
     Route::post('/mandate/cancel/{mandate_id}', [PaymentController::class, 'cancelRocketpayMandate']);
     Route::post('/webhook', [PaymentController::class, 'rocketpayWebhook']);
 });
+
+Route::post('/sabpaisa/init-payment', [PaymentController::class, 'SabPaisaPaymentApi']);
+Route::match(['GET', 'POST'], '/sabpaisa/success', [PaymentController::class, 'SabPaisaSuccessApi']);

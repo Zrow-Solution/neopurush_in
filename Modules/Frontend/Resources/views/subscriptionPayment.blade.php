@@ -157,6 +157,7 @@
                         'zwitch_payment_method' => 'zwitch',
                         'paypal_payment_method' => 'paypal',
                         'payu_payment_method' => 'payu',
+                        'sabpaisa_payment_method' => 'sabpaisa',
                         'flutterwave_payment_method' => 'flutterwave',
                         'cashfree_payment_method' => 'cashfree',
                         'rocketpay_payment_method' => 'rocketpay',
@@ -807,7 +808,6 @@
                         }
                     });
                 });
-
                 // Razor Pay
                 $('#payment-form').on('submit', function(e) {
 
@@ -999,6 +999,61 @@
                             if (!$('#errorModal').hasClass('show')) {
                                 $('#errorModal').modal('show');
                             }
+                        }
+                    });
+                });
+
+                // ===============================
+                // SABPAISA PAYMENT
+                // ===============================
+                $('#payment-form').on('submit', function(e) {
+                    const btn = $("#paymentSubmitBtn");
+
+                    // If not SabPaisa → normal submit
+                    if (document.getElementById('payment-method').value !== 'sabpaisa') {
+                        return true;
+                    }
+
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+
+                    btn.prop("disabled", true).text("Processing...");
+
+                    const formData = new FormData(this);
+                    const promotionId = $('.coupon-radio:checked').val();
+
+                    if (promotionId) {
+                        formData.append('promotion_id', promotionId);
+                    }
+
+                    $.ajax({
+                        url: $(this).attr('action'),
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            btn.prop("disabled", false).text("Proceed Payment");
+
+                            if (response.redirect) {
+                                window.location.href = response.redirect;
+                            } else {
+                                $('#errorModalMessage').text(
+                                    'Invalid response from payment gateway');
+                                $('#errorModal').modal('show');
+                            }
+                        },
+                        error: function(xhr) {
+                            btn.prop("disabled", false).text("Proceed Payment");
+
+                            const errorData = xhr.responseJSON || {};
+                            const errorMessage = errorData.error || 'Payment initialization failed';
+
+                            $('#errorModalMessage').text(errorMessage);
+                            $('#errorModal').modal('show');
                         }
                     });
                 });

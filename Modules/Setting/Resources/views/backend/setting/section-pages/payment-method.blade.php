@@ -15,7 +15,7 @@
             @csrf
             <input type="hidden" name="setting_tab" value="payment">
 
-			{{-- Rocketpay --}}
+            {{-- Rocketpay --}}
             <div class="form-group border-bottom pb-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <label class="form-label m-0"
@@ -28,7 +28,7 @@
                     </div>
                 </div>
             </div>
-          
+
 
             {{-- Razorpay --}}
             <div class="form-group border-bottom pb-3">
@@ -137,7 +137,8 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="form-label" for="cashfree_secretkey">{{ __('setting_payment_method.lbl_secret_key') }}</label>
+                            <label class="form-label"
+                                for="cashfree_secretkey">{{ __('setting_payment_method.lbl_secret_key') }}</label>
                             <input type="text" class="form-control @error('cashfree_secretkey') is-invalid @enderror"
                                 name="cashfree_secretkey" id="cashfree_secretkey"
                                 value="{{ old('cashfree_secretkey', $settings['cashfree_secretkey'] ?? '') }}">
@@ -148,7 +149,8 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="form-label" for="cashfree_publickey">{{ __('setting_payment_method.lbl_app_key') }}</label>
+                            <label class="form-label"
+                                for="cashfree_publickey">{{ __('setting_payment_method.lbl_app_key') }}</label>
                             <input type="text" class="form-control @error('cashfree_publickey') is-invalid @enderror"
                                 name="cashfree_publickey" id="cashfree_publickey"
                                 value="{{ old('cashfree_publickey', $settings['cashfree_publickey'] ?? '') }}">
@@ -159,7 +161,7 @@
                     </div>
                 </div>
             </div>
-            
+
             {{-- Paystack --}}
             <div class="form-group border-bottom pb-3">
                 <div class="d-flex justify-content-between align-items-center">
@@ -249,8 +251,8 @@
                     </div>
                 </div>
             </div>
-            
-            
+
+
             {{-- PayU --}}
             <div class="form-group border-bottom pb-3">
                 <div class="d-flex justify-content-between align-items-center">
@@ -295,7 +297,59 @@
                     </div>
                 </div>
             </div>
-            
+
+            {{-- Sabpaisa --}}
+            <div class="form-group border-bottom pb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label class="form-label m-0" for="payment_method_sabpaisa">{{ __('frontend.sabpaisa') }}</label>
+                    <input type="hidden" value="0" name="sabpaisa_payment_method">
+                    <div class="form-check form-switch m-0">
+                        <input class="form-check-input toggle-input" data-toggle-target="#sabpaisa-fields" value="1"
+                            name="sabpaisa_payment_method" id="payment_method_sabpaisa" type="checkbox"
+                            {{ old('sabpaisa_payment_method', $settings['sabpaisa_payment_method'] ?? 0) == 1 ? 'checked' : '' }} />
+                    </div>
+                </div>
+            </div>
+            <div id="sabpaisa-fields"
+                class="ps-3 {{ old('sabpaisa_payment_method', $settings['sabpaisa_payment_method'] ?? 0) == 1 ? '' : 'd-none' }}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="sabpaisa_merchant">{{ __('frontend.merchant') }}</label>
+                            <input type="text" class="form-control @error('sabpaisa_merchant') is-invalid @enderror"
+                                name="sabpaisa_merchant" id="sabpaisa_merchant"
+                                value="{{ old('sabpaisa_merchant', $settings['sabpaisa_merchant'] ?? '') }}">
+                            @error('sabpaisa_merchant')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="sabpaisa_api_key">{{ __('messages.api_key') }}</label>
+                            <input type="text" class="form-control @error('sabpaisa_api_key') is-invalid @enderror"
+                                name="sabpaisa_api_key" id="sabpaisa_api_key"
+                                value="{{ old('sabpaisa_api_key', $settings['sabpaisa_api_key'] ?? '') }}">
+                            @error('sabpaisa_api_key')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label"
+                                for="sabpaisa_secret_key">{{ __('setting_payment_method.lbl_secret_key') }}</label>
+                            <input type="text" class="form-control @error('sabpaisa_secret_key') is-invalid @enderror"
+                                name="sabpaisa_secret_key" id="sabpaisa_secret_key"
+                                value="{{ old('sabpaisa_secret_key', $settings['sabpaisa_secret_key'] ?? '') }}">
+                            @error('sabpaisa_secret_key')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {{-- Flutterwave --}}
             <div class="form-group border-bottom pb-3">
                 <div class="d-flex justify-content-between align-items-center">
@@ -363,8 +417,7 @@
                         <div class="form-group">
                             <label class="form-label" for="cinet_siteid">{{ __('messages.site_id') }}</label>
                             <input type="text" class="form-control @error('cinet_siteid') is-invalid @enderror"
-                                name="cinet_siteid" id="cinet_siteid"
-                                placeholder="{{ __('messages.site_id') }}"
+                                name="cinet_siteid" id="cinet_siteid" placeholder="{{ __('messages.site_id') }}"
                                 value="{{ old('cinet_siteid', $settings['cinet_siteid'] ?? '') }}">
                             @error('cinet_siteid')
                                 <div class="text-danger">{{ $message }}</div>
@@ -375,8 +428,7 @@
                         <div class="form-group">
                             <label class="form-label" for="cinet_api_key">{{ __('messages.api_key') }}</label>
                             <input type="text" class="form-control @error('cinet_api_key') is-invalid @enderror"
-                                name="cinet_api_key" id="cinet_api_key"
-                                placeholder="{{ __('messages.api_key') }}"
+                                name="cinet_api_key" id="cinet_api_key" placeholder="{{ __('messages.api_key') }}"
                                 value="{{ old('cinet_api_key', $settings['cinet_api_key'] ?? '') }}">
                             @error('cinet_api_key')
                                 <div class="text-danger">{{ $message }}</div>
@@ -455,7 +507,7 @@
                     </div>
                 </div>
             </div>
-            
+
             {{-- Zwitch --}}
             <div class="form-group border-bottom pb-3">
                 <div class="d-flex justify-content-between align-items-center">
@@ -501,7 +553,7 @@
                 </div>
             </div>
 
-            
+
             {{-- Airtel Money --}}
             <div class="form-group border-bottom pb-3">
                 <div class="d-flex justify-content-between align-items-center">
@@ -591,8 +643,7 @@
                         <div class="form-group">
                             <label class="form-label" for="phonepe_salt_key">{{ __('messages.salt') }}</label>
                             <input type="text" class="form-control @error('phonepe_salt_key') is-invalid @enderror"
-                                name="phonepe_salt_key" id="phonepe_salt_key"
-                                placeholder="{{ __('messages.salt') }}"
+                                name="phonepe_salt_key" id="phonepe_salt_key" placeholder="{{ __('messages.salt') }}"
                                 value="{{ old('phonepe_salt_key', $settings['phonepe_salt_key'] ?? '') }}">
                             @error('phonepe_salt_key')
                                 <div class="text-danger">{{ $message }}</div>
@@ -721,98 +772,98 @@
 @endsection
 @push('after-scripts')
     <script>
-document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
 
-    // Toggle change event
-    document.querySelectorAll('.toggle-input').forEach(function (toggle) {
+            // Toggle change event
+            document.querySelectorAll('.toggle-input').forEach(function(toggle) {
 
-        toggle.addEventListener('change', function () {
+                toggle.addEventListener('change', function() {
 
-            var targetSelector = toggle.getAttribute('data-toggle-target');
-            var target = document.querySelector(targetSelector);
+                    var targetSelector = toggle.getAttribute('data-toggle-target');
+                    var target = document.querySelector(targetSelector);
 
-            // Agar target exist nahi karta
-            if (!target) {
-                console.warn('Target not found:', targetSelector);
-                return;
-            }
+                    // Agar target exist nahi karta
+                    if (!target) {
+                        console.warn('Target not found:', targetSelector);
+                        return;
+                    }
 
-            if (toggle.checked) {
+                    if (toggle.checked) {
 
-                target.classList.remove('d-none');
+                        target.classList.remove('d-none');
 
-                target.querySelectorAll('input').forEach(function (input) {
-                    input.disabled = false;
+                        target.querySelectorAll('input').forEach(function(input) {
+                            input.disabled = false;
+                        });
+
+                    } else {
+
+                        target.classList.add('d-none');
+
+                        target.querySelectorAll('input').forEach(function(input) {
+                            input.disabled = true;
+                        });
+                    }
                 });
 
-            } else {
-
-                target.classList.add('d-none');
-
-                target.querySelectorAll('input').forEach(function (input) {
-                    input.disabled = true;
-                });
-            }
-        });
-
-    });
-
-    // Page load par unchecked toggles ke inputs disable karo
-    document.querySelectorAll('.toggle-input').forEach(function (toggle) {
-
-        var targetSelector = toggle.getAttribute('data-toggle-target');
-        var target = document.querySelector(targetSelector);
-
-        // Agar target nahi mila to skip
-        if (!target) {
-            console.warn('Target not found on load:', targetSelector);
-            return;
-        }
-
-        if (!toggle.checked) {
-
-            target.querySelectorAll('input').forEach(function (input) {
-                input.disabled = true;
             });
 
-        } else {
-
-            target.querySelectorAll('input').forEach(function (input) {
-                input.disabled = false;
-            });
-        }
-
-    });
-
-    // Form submit se pehle checked payment methods ke inputs enable karo
-    var form = document.getElementById('form-submit');
-
-    if (form) {
-
-        form.addEventListener('submit', function () {
-
-            document.querySelectorAll('.toggle-input').forEach(function (toggle) {
+            // Page load par unchecked toggles ke inputs disable karo
+            document.querySelectorAll('.toggle-input').forEach(function(toggle) {
 
                 var targetSelector = toggle.getAttribute('data-toggle-target');
                 var target = document.querySelector(targetSelector);
 
                 // Agar target nahi mila to skip
                 if (!target) {
-                    console.warn('Target not found on submit:', targetSelector);
+                    console.warn('Target not found on load:', targetSelector);
                     return;
                 }
 
-                if (toggle.checked) {
+                if (!toggle.checked) {
 
-                    target.querySelectorAll('input').forEach(function (input) {
+                    target.querySelectorAll('input').forEach(function(input) {
+                        input.disabled = true;
+                    });
+
+                } else {
+
+                    target.querySelectorAll('input').forEach(function(input) {
                         input.disabled = false;
                     });
                 }
+
             });
 
-        });
-    }
+            // Form submit se pehle checked payment methods ke inputs enable karo
+            var form = document.getElementById('form-submit');
 
-});
-</script>
+            if (form) {
+
+                form.addEventListener('submit', function() {
+
+                    document.querySelectorAll('.toggle-input').forEach(function(toggle) {
+
+                        var targetSelector = toggle.getAttribute('data-toggle-target');
+                        var target = document.querySelector(targetSelector);
+
+                        // Agar target nahi mila to skip
+                        if (!target) {
+                            console.warn('Target not found on submit:', targetSelector);
+                            return;
+                        }
+
+                        if (toggle.checked) {
+
+                            target.querySelectorAll('input').forEach(function(input) {
+                                input.disabled = false;
+                            });
+                        }
+                    });
+
+                });
+            }
+
+        });
+    </script>
 @endpush
