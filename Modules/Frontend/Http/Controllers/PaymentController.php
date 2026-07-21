@@ -270,9 +270,9 @@ class PaymentController extends Controller
                 "merchantTxnId"   => $merchantTxnId,
                 "amount"          => $amount,
                 "currency"        => "INR",
-                "customerName"    => $user->first_name,
-                "customerEmail"   => $user->email,
-                "customerPhone"   => $user->mobile,
+                "customerName"    => $user->first_name ?? 'Customer',
+                "customerEmail"   => $user->email ?? 'test@example.com',
+                "customerPhone"   => $user->mobile ?? '9999999999',
                 "returnUrl"       => $returnUrl,
                 "checksum"        => $checksum,
                 "timestamp"       => $timestamp,
@@ -282,7 +282,7 @@ class PaymentController extends Controller
                 'X-Api-Key' => $apiKey,
                 'Content-Type' => 'application/json',
             ])->post(
-                'https://staging-sb-merchant-api.sabpaisa.in/api/v2/payments',
+                'https://merchant-api.sabpaisa.in/api/v2/payments',
                 $payload
             );
 
@@ -311,10 +311,25 @@ class PaymentController extends Controller
     public function SabPaisaSuccessApi(Request $request)
     {
         try {
+
+            Log::info('===== SabPaisa Success API Called =====');
+            Log::info('Request Data', $request->all());
+            Log::info('Query Params', $request->query());
+
+            if (strtoupper($request->status) !== 'SUCCESS') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Payment failed.'
+                ], 400);
+            }
+
+            Log::info('Payment Status Success');
+
             $user_id = $request->query('user_id');
             $plan_id = $request->query('plan_id');
             $amount =  $request->paid_amount;
             $transaction_id =  $request->transaction_id;
+
 
             $user = User::findOrFail($user_id);
             $plan = Plan::findOrFail($plan_id);
@@ -1923,7 +1938,7 @@ class PaymentController extends Controller
                 return $this->handlePaymentSuccess(
                     $plan_id,
                     $payment['payment_amount'],
-                    'cashfree',
+                    'CashfreePay (For Users In India )',
                     $payment['cf_payment_id']
                 );
             }

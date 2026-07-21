@@ -145,32 +145,26 @@ class OTPController extends Controller
         $request->validate([
             'mobile' => 'required'
         ]);
-    
-        // Clean number
+
         $mobile = preg_replace('/\D/', '', $request->mobile);
-    
-        // Remove 91 prefix if present
+
         if (strlen($mobile) == 12 && substr($mobile, 0, 2) == "91") {
             $mobile = substr($mobile, 2);
         }
-    
-        // Must be 10 digits
+
         if (strlen($mobile) != 10) {
             return response()->json([
                 'status' => 400,
                 'message' => 'Invalid mobile number'
             ]);
         }
-    
+
         $mobileWithCode = "+91" . $mobile;
-    
-        // Check existing user
         $user = User::where('mobile', $mobileWithCode)->first();
-    
+
         if ($user) {
             $userId = $user->id;
         } else {
-            // CREATE NEW USER
             $user = User::create([
                 'mobile' => $mobileWithCode,
                 'otp' => null,
@@ -180,56 +174,59 @@ class OTPController extends Controller
                 'created_at' => now(),
                 'updated_at' => now()
             ]);
-    
             $userId = $user->id;
         }
-    
-        // Generate OTP
-        
-        $otp = rand(1000, 9999);
 
-        $url = "https://api.authkey.io/request?" . http_build_query([
-            'authkey' => '881d206fdc825aa7',
-            'mobile' => $mobile,
-            'country_code' => '91',
-            'sid' => '27450',
-            'otp' => $otp
-        ]);
-        // $ch = curl_init($url);
-        // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        // curl_exec($ch);
-        // curl_close($ch);
+        $otp = rand(1000, 9999);
+        $apiUrl = "https://dtasit.ai/backend/api/http/sms/send";
+
+        $payload = [
+            "api_token" => "31|UAK7bktQz2itqQikoCSIVaLhLDVHibwD631hHGXE92e15228",
+            "recipient" => "91" . $mobile,
+            "sender_id" => "TBHWLN",
+            "type" => "plain",
+            "message" => "Dear User your login OTP code is {$otp} DO NOT disclose it to anyone. THE BLISS HEALTH & WELLNESS",
+            "entity_id" => "	1701173070681600317",
+            "dlt_template_id" => "1707173079083023477"
+        ];
+
         try {
-    
-            $response = Http::withoutVerifying()->timeout(10)->get($url);
+            $response = Http::withoutVerifying()
+                ->timeout(15)
+                ->acceptJson()
+                ->contentType('application/json')
+                ->post($apiUrl, $payload);
             $sms = $response->json();
-    
-            if ($response->successful()) {
-    
-                // Update OTP
+
+            if (
+                $response->successful() &&
+                isset($sms['status']) &&
+                $sms['status'] == 'success'
+            ) {
+
                 User::where('id', $userId)->update([
                     'otp' => $otp,
                     'updated_at' => now()
                 ]);
-    
+
                 return response()->json([
                     'status' => 200,
                     'message' => 'OTP sent successfully',
                     'sms_response' => $sms
                 ]);
             }
-    
+
             return response()->json([
                 'status' => 400,
                 'message' => 'Failed to send OTP',
-                'sms_response' => $sms
+                'sms_response' => $sms,
+                'raw_response' => $response->body()
             ]);
-    
+
         } catch (\Exception $e) {
-    
             return response()->json([
                 'status' => 500,
-                'message' => "OTP sending failed: " . $e->getMessage()
+                'message' => 'OTP sending failed: ' . $e->getMessage()
             ]);
         }
     }

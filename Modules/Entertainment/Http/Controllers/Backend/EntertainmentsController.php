@@ -269,7 +269,7 @@ class EntertainmentsController extends Controller
                 } else {
                     $notificationData['tvshow_name'] = $entertainment->name;
                 }
-                SendBulkNotification::dispatch($notificationData)->onQueue('notifications');
+               // SendBulkNotification::dispatch($notificationData)->onQueue('notifications');
             }
 
             // Upcoming notification when release date is in the configured upcoming window
@@ -290,7 +290,7 @@ class EntertainmentsController extends Controller
                     'days_remaining' => $daysRemaining,
                     'posterimage' => $entertainment->poster_url ?? null,
                 ];
-                SendBulkNotification::dispatch($upcomingData)->onQueue('notifications');
+               // SendBulkNotification::dispatch($upcomingData)->onQueue('notifications');
             }
         }
 

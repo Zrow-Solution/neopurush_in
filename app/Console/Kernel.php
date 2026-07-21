@@ -34,7 +34,13 @@ class Kernel extends ConsoleKernel
         $schedule->command('queue:work --tries=3 --stop-when-empty')->withoutOverlapping();
 
         // $schedule->command('rocketpay:billing')->everyMinute();
-        
+      
+        $schedule->call(function () {
+            \Log::channel('cron')->info('Scheduler is running at: ' . now());
+        })->everyMinute();
+
+        $schedule->command('checkSubscriptions')->dailyAt('00:05');
+      
         // Notification commands - run daily
         $schedule->command('subscriptions:notify')->dailyAt('09:00')->description('Send subscription expiry reminders');
         $schedule->command('reminder:notify')->dailyAt('10:00')->description('Send upcoming content reminders');

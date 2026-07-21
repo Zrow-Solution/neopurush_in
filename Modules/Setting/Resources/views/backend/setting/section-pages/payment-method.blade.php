@@ -773,97 +773,64 @@
 @push('after-scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-
-            // Toggle change event
             document.querySelectorAll('.toggle-input').forEach(function(toggle) {
-
                 toggle.addEventListener('change', function() {
-
                     var targetSelector = toggle.getAttribute('data-toggle-target');
                     var target = document.querySelector(targetSelector);
-
-                    // Agar target exist nahi karta
                     if (!target) {
                         console.warn('Target not found:', targetSelector);
                         return;
                     }
-
                     if (toggle.checked) {
-
                         target.classList.remove('d-none');
-
                         target.querySelectorAll('input').forEach(function(input) {
                             input.disabled = false;
                         });
-
                     } else {
-
                         target.classList.add('d-none');
-
                         target.querySelectorAll('input').forEach(function(input) {
                             input.disabled = true;
                         });
                     }
                 });
-
             });
 
-            // Page load par unchecked toggles ke inputs disable karo
             document.querySelectorAll('.toggle-input').forEach(function(toggle) {
-
                 var targetSelector = toggle.getAttribute('data-toggle-target');
                 var target = document.querySelector(targetSelector);
-
-                // Agar target nahi mila to skip
                 if (!target) {
                     console.warn('Target not found on load:', targetSelector);
                     return;
                 }
-
                 if (!toggle.checked) {
-
                     target.querySelectorAll('input').forEach(function(input) {
                         input.disabled = true;
                     });
-
                 } else {
-
                     target.querySelectorAll('input').forEach(function(input) {
                         input.disabled = false;
                     });
                 }
-
             });
 
-            // Form submit se pehle checked payment methods ke inputs enable karo
             var form = document.getElementById('form-submit');
-
             if (form) {
-
                 form.addEventListener('submit', function() {
-
                     document.querySelectorAll('.toggle-input').forEach(function(toggle) {
-
                         var targetSelector = toggle.getAttribute('data-toggle-target');
                         var target = document.querySelector(targetSelector);
-
-                        // Agar target nahi mila to skip
                         if (!target) {
                             console.warn('Target not found on submit:', targetSelector);
                             return;
                         }
-
                         if (toggle.checked) {
-
                             target.querySelectorAll('input').forEach(function(input) {
                                 input.disabled = false;
                             });
                         }
                     });
-
                 });
             }
-
         });
     </script>
 @endpush

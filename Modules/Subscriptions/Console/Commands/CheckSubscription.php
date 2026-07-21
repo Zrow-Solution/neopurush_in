@@ -41,6 +41,7 @@ class CheckSubscription extends Command
      */
     public function handle()
     {
+        \Log::channel('cron')->info('CheckSubscription command started');
         $activeUser = User::where('is_subscribe', 1)->with('subscriptionPackage')->get();
         foreach ($activeUser as $key => $user) {
             $package = Subscription::where('user_id', $user->id)->where('status', config('constant.SUBSCRIPTION_STATUS.ACTIVE'))->first();
@@ -55,10 +56,9 @@ class CheckSubscription extends Command
                 $package->status = config('constant.SUBSCRIPTION_STATUS.INACTIVE');
                 $package->save();
             }
-            
         }
-
-        exit;
+        \Log::channel('cron')->info('CheckSubscription command finished');
+        // exit;
     }
 
     /**
@@ -68,9 +68,10 @@ class CheckSubscription extends Command
      */
     protected function getArguments()
     {
-        return [
-            ['example', InputArgument::REQUIRED, 'An example argument.'],
-        ];
+        // return [
+        //     ['example', InputArgument::REQUIRED, 'An example argument.'],
+        // ];
+        return [];
     }
 
     /**
@@ -80,8 +81,9 @@ class CheckSubscription extends Command
      */
     protected function getOptions()
     {
-        return [
-            ['example', null, InputOption::VALUE_OPTIONAL, 'An example option.', null],
-        ];
+        // return [
+        //     ['example', null, InputOption::VALUE_OPTIONAL, 'An example option.', null],
+        // ];
+        return [];
     }
 }

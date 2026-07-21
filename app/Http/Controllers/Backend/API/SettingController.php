@@ -395,7 +395,7 @@ class SettingController extends Controller
     {
 
 
-        $settings = Setting::orderBy('id', 'desc')->pluck('val', 'name');
+        $settings = Setting::orderBy('id', 'asc')->pluck('val', 'name');
 
         $response = [];
         // Define the specific names you want to include
