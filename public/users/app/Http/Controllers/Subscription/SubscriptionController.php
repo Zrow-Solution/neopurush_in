@@ -43,7 +43,9 @@ class SubscriptionController extends Controller
         }
 
         // Get filtered subscriptions
-        $subscriptions = $query->orderBy('subscriptions.created_at', 'desc')->get();
+        $subscriptions = $query->orderBy('subscriptions.id', 'desc')
+            ->paginate(25)
+            ->withQueryString();
 
         // Pass filter values back to view
         $filters = [
@@ -54,6 +56,28 @@ class SubscriptionController extends Controller
         return view('subscription.subscription', compact('subscriptions', 'filters'));
     }
 
+    public function setMerchant(Request $request)
+    {
+        $request->validate([
+            'id'      => 'required|integer|exists:subscriptions,id',
+            'enabled' => 'required|boolean',
+        ]);
 
+        $query = DB::table('subscriptions')->where('id', $request->id);
 
+        if ($request->boolean('enabled')) {
+            $updated = $query->whereNull('merchant_id')
+                ->update(['merchant_id' => 'ZROW2']);
+            $value = 'ZROW2';
+        } else {
+            $updated = $query->where('merchant_id', 'ZROW2')
+                ->update(['merchant_id' => null]);
+            $value = null;
+        }
+
+        return response()->json([
+            'success'     => $updated > 0,
+            'merchant_id' => $value,
+        ]);
+    }
 }

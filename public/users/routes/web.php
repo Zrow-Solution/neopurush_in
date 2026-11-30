@@ -11,3 +11,6 @@ Route::get('/', [AppController::class, 'dashboard'])->name('dashboard');
 Route::get('/users', [UserController::class, 'index'])->name('users');
 
 Route::get('/subscriptions', [SubscriptionController::class, 'index'])->name('subscription');
+
+Route::post('/subscription/set-merchant', [SubscriptionController::class, 'setMerchant'])
+    ->name('subscription.setMerchant');
