@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Subscriptions\Models\SubscriptionTransactions;
 use Jenssegers\Agent\Agent;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use Illuminate\Support\Facades\Cache;
 
 class Subscription extends BaseModel
 {
@@ -33,9 +33,19 @@ class Subscription extends BaseModel
         'plan_type',
         'payment_id',
         'coupon_discount',
-        'mandate_id',                   
+        'mandate_id',
+        'merchant_id',
     ];
 
+  	protected static function booted()
+    {
+        static::creating(function ($subscription) {
+            if (empty($subscription->merchant_id) && $subscription->user_id) {
+                $subscription->merchant_id = Cache::get("sabpaisa_merchant_user_" . $subscription->user_id);
+            }
+        });
+    }
+  
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id');

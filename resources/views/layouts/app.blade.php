@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html  lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="dark" >
     <head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
          @include('frontend::layouts.head')
 

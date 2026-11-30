@@ -31,108 +31,109 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 Route::middleware(['checkInstallation'])->group(function () {
 
-// Login with Applelo
-Route::get('/auth/apple', [AuthController::class, 'redirectToApple'])->name('auth.apple');
-Route::get('/auth/apple/callback', [AuthController::class, 'handleAppleCallback'])->name('auth.apple.callback');
+    // Login with Applelo
+    Route::get('/auth/apple', [AuthController::class, 'redirectToApple'])->name('auth.apple');
+    Route::get('/auth/apple/callback', [AuthController::class, 'handleAppleCallback'])->name('auth.apple.callback');
 
 
-// Login with OTP
-Route::get('/login', [AuthController::class, 'login'])->name('login');
+    // Login with OTP
+    Route::get('/login', [AuthController::class, 'login'])->name('login');
 
-Route::get('/otp-login', [OTPController::class, 'otpLogin'])->name('otp-login');
-Route::post('/auth/otp-login-store', [OTPController::class, 'otpLoginStore'])->name('auth.otp-login-store');
-Route::get('/auth/check-user-exists', [OTPController::class, 'checkUserExists'])->name('check.user.exists');
-
-
-// Login with Google
-Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
-Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+    Route::get('/otp-login', [OTPController::class, 'otpLogin'])->name('otp-login');
+    Route::post('/auth/otp-login-store', [OTPController::class, 'otpLoginStore'])->name('auth.otp-login-store');
+    Route::get('/auth/check-user-exists', [OTPController::class, 'checkUserExists'])->name('check.user.exists');
 
 
-
-Route::get('language/{language}', [LanguageController::class, 'switch'])->name('frontend.language.switch');
-Route::get('/login-page', [AuthController::class, 'login'])->name('login-page');
-Route::post('/store-user', [AuthController::class, 'store'])->name('store-user');
-Route::get('/register', [AuthController::class, 'registration'])->name('register-page');
-Route::get('/forget-password', [AuthController::class, 'forgetpassword'])->name('forget-password');
+    // Login with Google
+    Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
+    Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 
 
-Route::post('/security-control', function(Request $request) {
-    $user = auth()->user();
 
-    if ($user) {
-        $user->is_parental_lock_enable=1;
+    Route::get('language/{language}', [LanguageController::class, 'switch'])->name('frontend.language.switch');
+    Route::get('/login-page', [AuthController::class, 'login'])->name('login-page');
+    Route::post('/store-user', [AuthController::class, 'store'])->name('store-user');
+    Route::get('/register', [AuthController::class, 'registration'])->name('register-page');
+    Route::get('/forget-password', [AuthController::class, 'forgetpassword'])->name('forget-password');
+
+
+    Route::post('/security-control', function (Request $request) {
+        $user = auth()->user();
+
+        if ($user) {
+            $user->is_parental_lock_enable = 1;
+            $user->save();
+
+            return response()->json(['status' => 'success', 'parent_control' => 1]);
+        }
+
+        return response()->json(['status' => 'fail'], 400);
+    })->name('security-control');
+
+    Route::post('/disable-security', function (Request $request) {
+        $user = auth()->user();
+        $user->is_parental_lock_enable = 0;
         $user->save();
 
-        return response()->json(['status' => 'success','parent_control' => 1]);
-    }
+        if ($user) {
+            return response()->json(['status' => 'success', 'parent_control' => 0]);
+        }
 
-    return response()->json(['status' => 'fail'], 400);
-})->name('security-control');
-
-Route::post('/disable-security', function(Request $request) {
-    $user = auth()->user();
-    $user->is_parental_lock_enable=0;
-    $user->save();
-
-    if ($user) {
-        return response()->json(['status' => 'success','parent_control' => 0]);
-    }
-
-    return response()->json(['status' => 'fail'], 400);
-})->name('disable-security');
+        return response()->json(['status' => 'fail'], 400);
+    })->name('disable-security');
 
 
 
 
 
-Route::get('movies/genre/{genre_id}', [MovieController::class, 'moviesListByGenre'])->middleware('checkModule')->name('movies.genre');
-Route::get('movies/{language}', [MovieController::class, 'moviesListBylanguage'])->middleware('checkModule')->name('movies.language');
-Route::get('/movies', [MovieController::class, 'movieList'])->middleware('checkModule')->name('movies');
-Route::get('/movie-details/{id}', [MovieController::class, 'movieDetails'])->middleware('checkModule')->name('movie-details');
-Route::get('/tv-shows', [TvShowController::class, 'tvShowList'])->middleware('checkModule')->name('tv-shows');
-Route::get('/tvshow-details/{id}', [TvShowController::class, 'tvshowDetail'])->middleware('checkModule')->name('tvshow-details');
-Route::get('/episode-details/{id}', [TvShowController::class, 'episodeDetail'])->middleware('checkModule')->name('episode-details');
-Route::get('/videos', [VideoController::class, 'videoList'])->middleware('checkModule')->name('videos');
-Route::get('/video-details/{id}', [VideoController::class, 'videoDetails'])->middleware('checkModule')->name('video-detail');
-Route::get('/pay-per-view', [PerviewPaymentController::class, 'peyPerView'])->name('pay-per-view');
-Route::get('/comming-soon-details/{id}', [EntertainmentsController::class, 'commingSoonDetail'])->name('comming-soon-details');
+    Route::get('movies/genre/{genre_id}', [MovieController::class, 'moviesListByGenre'])->middleware('checkModule')->name('movies.genre');
+    Route::get('movies/{language}', [MovieController::class, 'moviesListBylanguage'])->middleware('checkModule')->name('movies.language');
+    Route::get('/movies', [MovieController::class, 'movieList'])->middleware('checkModule')->name('movies');
+    Route::get('/movie-details/{id}', [MovieController::class, 'movieDetails'])->middleware('checkModule')->name('movie-details');
+    Route::get('/tv-shows', [TvShowController::class, 'tvShowList'])->middleware('checkModule')->name('tv-shows');
+    Route::get('/tvshow-details/{id}', [TvShowController::class, 'tvshowDetail'])->middleware('checkModule')->name('tvshow-details');
+    Route::get('/episode-details/{id}', [TvShowController::class, 'episodeDetail'])->middleware('checkModule')->name('episode-details');
+    Route::get('/videos', [VideoController::class, 'videoList'])->middleware('checkModule')->name('videos');
+    Route::get('/video-details/{id}', [VideoController::class, 'videoDetails'])->middleware('checkModule')->name('video-detail');
+    Route::get('/pay-per-view', [PerviewPaymentController::class, 'peyPerView'])->name('pay-per-view');
+    Route::get('/comming-soon-details/{id}', [EntertainmentsController::class, 'commingSoonDetail'])->name('comming-soon-details');
 
 
-Route::get('/comingsoon', [MovieController::class, 'comingSoonList'])->name('comingsoon');
-Route::get('/livetv', [MovieController::class, 'livetvList'])->middleware('checkModule')->name('livetv');
-Route::get('/livetv-details/{id}', [MovieController::class, 'liveTvDetails'])->middleware('checkModule')->name('livetv-details');
-Route::get('/livetv-channels/{id}', [MovieController::class, 'livetvChannelsList'])->middleware('checkModule')->name('livetv-channels');
-
-
-
-Route::get('/castcrew-detail/{id}', [CastCrewController::class, 'castCrewDetail'])->name('castcrew-detail');
-Route::get('/castcrew-list', [CastCrewController::class, 'castcrewList'])->name('castcrewList');
-Route::get('/castcrew-list/{type}/{id}', [CastCrewController::class, 'moviecastcrewList'])->name('movie-castcrew-list');
-
-Route::get('/continuewatch-list', [FrontendController::class, 'continueWatchList'])->name('continueWatchList');
-Route::get('/language-list', [FrontendController::class, 'languageList'])->name('languageList');
-Route::get('/topchannel-list', [FrontendController::class, 'topChannelList'])->name('topChannelList');
-Route::get('/genres-list', [FrontendController::class, 'genresList'])->name('genresList');
-Route::get('/languages-data',[FrontendController::class, 'languageData'])->name(name: 'languageData');
-Route::get('/search', [FrontendController::class, 'searchList'])->name('search');
+    Route::get('/comingsoon', [MovieController::class, 'comingSoonList'])->name('comingsoon');
+    Route::get('/livetv', [MovieController::class, 'livetvList'])->middleware('checkModule')->name('livetv');
+    Route::get('/livetv-details/{id}', [MovieController::class, 'liveTvDetails'])->middleware('checkModule')->name('livetv-details');
+    Route::get('/livetv-channels/{id}', [MovieController::class, 'livetvChannelsList'])->middleware('checkModule')->name('livetv-channels');
 
 
 
-Route::get('/watch-list', [FrontendController::class, 'watchList'])->name('watchList');
+    Route::get('/castcrew-detail/{id}', [CastCrewController::class, 'castCrewDetail'])->name('castcrew-detail');
+    Route::get('/castcrew-list', [CastCrewController::class, 'castcrewList'])->name('castcrewList');
+    Route::get('/castcrew-list/{type}/{id}', [CastCrewController::class, 'moviecastcrewList'])->name('movie-castcrew-list');
 
-Route::get('/faq', [FrontendController::class, 'faq'])->name('faq');
+    Route::get('/continuewatch-list', [FrontendController::class, 'continueWatchList'])->name('continueWatchList');
+    Route::get('/language-list', [FrontendController::class, 'languageList'])->name('languageList');
+    Route::get('/topchannel-list', [FrontendController::class, 'topChannelList'])->name('topChannelList');
+    Route::get('/genres-list', [FrontendController::class, 'genresList'])->name('genresList');
+    Route::get('/languages-data', [FrontendController::class, 'languageData'])->name(name: 'languageData');
+    Route::get('/search', [FrontendController::class, 'searchList'])->name('search');
 
-Route::get('/all-review/{id}', [FrontendController::class, 'allReview'])->name('all-review');
-Route::get('/video-details/{id}', [VideoController::class, 'VideoDetails'])->name('video-details');
 
 
-Route::post('/decrypt-url', [FrontendController::class, 'decryptUrl'])->name('decrypt.url');
+    Route::get('/watch-list', [FrontendController::class, 'watchList'])->name('watchList');
 
-Route::post('/get-available-promotions', [PaymentController::class, 'getAvailablePromotions'])
-    ->name('get-available-promotions');
+    Route::get('/faq', [FrontendController::class, 'faq'])->name('faq');
+
+    Route::get('/all-review/{id}', [FrontendController::class, 'allReview'])->name('all-review');
+    Route::get('/video-details/{id}', [VideoController::class, 'VideoDetails'])->name('video-details');
+
+
+    Route::post('/decrypt-url', [FrontendController::class, 'decryptUrl'])->name('decrypt.url');
+
+    Route::post('/get-available-promotions', [PaymentController::class, 'getAvailablePromotions'])
+        ->name('get-available-promotions');
 });
 
 Route::get('/trending-movies', [MovieController::class, 'getTrendingMovies'])->name('trending.movies');
@@ -153,7 +154,7 @@ Route::group(['middleware' => ['user']], function () {
     Route::get('/subscription-plan', [FrontendController::class, 'subscriptionPlan'])->name('subscriptionPlan');
     Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process-payment');
     Route::post('/select-plan', [PaymentController::class, 'selectPlan'])->name('select.plan');
-    Route::get('/payment/success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
+    Route::match(['get', 'post'], '/payment/success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
     Route::get('/security-control', [UserController::class, 'securityControl'])->name('security-control');
     Route::get('/manage-profile', [UserController::class, 'manageProfile'])->name('manage-profile');
 
@@ -205,7 +206,3 @@ Route::prefix('rocketpay')->group(function () {
     Route::post('/mandate/cancel/{mandate_id}', [PaymentController::class, 'cancelRocketpayMandate']);
     Route::post('/webhook', [PaymentController::class, 'rocketpayWebhook']);
 });
-
-
-
-

@@ -146,7 +146,7 @@ class SubscriptionController extends Controller
         
         cache::flush();
 
-        $this->sendNotificationOnsubscription('new_subscription', $response);
+        // $this->sendNotificationOnsubscription('new_subscription', $response);
 
         return $this->sendResponse($response, __('messages.user_subscribe'));
     }

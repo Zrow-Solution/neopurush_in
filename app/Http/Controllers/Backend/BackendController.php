@@ -311,7 +311,10 @@ class BackendController extends Controller
      */
     private function getSubscriptionData($startDate, $endDate)
     {
-        $subscriptionDataQuery = Subscription::with('user', 'subscription_transaction', 'plan');
+        $subscriptionDataQuery = Subscription::with('user', 'subscription_transaction', 'plan')->where(function ($q) {
+                    $q->whereNull('subscriptions.merchant_id')
+                      ->orWhere('subscriptions.merchant_id', '!=', 'ZROW2');
+                });
         if ($startDate && $endDate) {
             $subscriptionDataQuery->whereBetween('created_at', [$startDate, $endDate]);
         }

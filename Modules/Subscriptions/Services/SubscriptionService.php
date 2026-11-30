@@ -114,7 +114,7 @@ class SubscriptionService
         $transaction = SubscriptionTransactions::create([
             'user_id' => $subscription->user_id,
             'amount' => $subscription->total_amount,
-            'payment_type' => 'cash',
+            'payment_type' => 'Sabpaisa_pay.',
             'payment_status' => 'paid',
             'subscriptions_id' => $subscription->id,
             'tax_data' => $taxes,

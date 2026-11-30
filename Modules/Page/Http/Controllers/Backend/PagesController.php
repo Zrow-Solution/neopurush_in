@@ -196,10 +196,10 @@ class PagesController extends Controller
         // Find the page by slug
         $page = Page::where('slug', $slug)->firstOrFail();
 
-        $currentLang = app()->getLocale();
+      //  $currentLang = app()->getLocale();
 
-        $page->description = GoogleTranslate::trans($page->description, $currentLang);
-        $page->name = GoogleTranslate::trans($page->name, $currentLang);
+    //    $page->description = GoogleTranslate::trans($page->description, $currentLang);
+     //   $page->name = GoogleTranslate::trans($page->name, $currentLang);
 
         // Pass the page data to the view
         return view('page::backend.pages.show', compact('page'));

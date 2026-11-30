@@ -1,56 +1,9 @@
-@extends('installer::backend.layouts.master')
+@extends('installer::backend.layouts.master-update')
 
-@section('template_title')
-    {{ trans('installer_messages.final.templateTitle') }}
-@endsection
-
-@section('title')
-    <i class="fa fa-flag-checkered fa-fw" aria-hidden="true"></i>
-    {{ trans('installer_messages.final.title') }}
-@endsection
-
-
+@section('title', trans('installer_messages.updater.final.title'))
 @section('container')
-
-<h6 class="setup-title">Admin Login Credentials</h6>
-<p class="text-center">Email: <b>admin@streamit.com</b></p>
-<p class="text-center">Password: <b>12345678</b></p>
-
- <div class="setup-actions">
-
+    <p class="paragraph text-center">{{ session('message')['message'] }}</p>
     <div class="buttons">
-        <a href="{{ route('user.login') }}" class="button intsaller-btn" id="exit-button" onclick="disableButton()">
-            {{ trans('installer_messages.final.user_website') }}
-        </a>
+        <a href="{{ route('user.login') }}" class="button">{{ trans('installer_messages.updater.final.exit') }}</a>
     </div>
-
-    <div class="buttons">
-        <a href="{{ route('admin-login') }}" class="button intsaller-btn" id="exit-admin-button" onclick="disableAdminButton()">
-            {{ trans('installer_messages.final.admin_panel') }}
-        </a>
-    </div>
-
- </div>
-
-    <script>
-        function disableButton() {
-            document.getElementById('exit-admin-button').classList.add('disabled');
-            document.getElementById('exit-button').classList.add('disabled');
-            document.getElementById('exit-button').innerText = 'Loading...';
-        }
-
-        function  disableAdminButton() {
-
-            document.getElementById('exit-button').classList.add('disabled');
-
-           document.getElementById('exit-admin-button').classList.add('disabled');
-           document.getElementById('exit-admin-button').innerText = 'Loading...';
-        }
-
-
-
-
-    </script>
-
-
-@endsection
+@stop

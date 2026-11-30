@@ -17,6 +17,7 @@ use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Auth\WebQrLoginController;
 use Modules\CastCrew\Http\Controllers\API\CastCrewController;
 use Modules\Frontend\Http\Controllers\PaymentController;
+use GeoIp2\Database\Reader;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -29,6 +30,21 @@ use Modules\Frontend\Http\Controllers\PaymentController;
 */
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/country-ip', function () {
+
+    $reader = new Reader(storage_path('app/geoip/IP2LOCATION-LITE-DB1.MMDB'));
+
+    $ip = request()->ip();
+
+    $record = $reader->country($ip);
+
+    return [
+        'ip' => $ip,
+        'country' => $record->country->name,
+        'countryCode' => $record->country->isoCode,
+    ];
+});
 
 Route::get('user-detail', [AuthController::class, 'userDetails']);
 

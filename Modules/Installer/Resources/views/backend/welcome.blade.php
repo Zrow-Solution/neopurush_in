@@ -1,31 +1,11 @@
-@extends('installer::backend.layouts.master')
+@extends('vendor.installer.layouts.master-update')
 
-@section('template_title')
-    {{ trans('installer_messages.welcome.templateTitle') }}
-@endsection
-
-@section('title')
-    {{ trans('installer_messages.welcome.title') }}
-@endsection
-
+@section('title', trans('installer_messages.updater.welcome.title'))
 @section('container')
-    <p class="text-center">
-      {{ trans('installer_messages.welcome.message') }}
+    <p class="paragraph text-center">
+    	{{ trans('installer_messages.updater.welcome.message') }}
     </p>
-    <p class="text-center">
-      <a href="{{ route('requirements') }}" class="button intsaller-btn"  id="submit-data" onclick="disableButton()">
-        {{ trans('installer_messages.welcome.next') }}
-        <i class="fa fa-angle-right fa-fw" aria-hidden="true"></i>
-      </a>
-    </p>
-@endsection
-
-@section('scripts')
-    <script type="text/javascript">
-
-        function disableButton() {
-            document.getElementById('submit-data').classList.add('disabled');
-            document.getElementById('submit-data').innerText = 'Loading...';
-    }
-    </script>
-@endsection
+    <div class="buttons">
+        <a href="{{ route('LaravelUpdater::overview') }}" class="button">{{ trans('installer_messages.next') }}</a>
+    </div>
+@stop

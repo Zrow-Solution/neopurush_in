@@ -100,6 +100,7 @@
                                                 </span>
                                             </a>
                                         @endif
+                                      @if (getCountryCode() == 'IN') 
                                         @if (setting('is_otp_login') == 1)
                                             <a href="{{ route('otp-login') }}" class="d-block w-100">
                                                 <span id="otp-login" class="btn btn-dark w-100">
@@ -138,6 +139,7 @@
                                                 </span>
                                             </a>
                                         @endif
+                                      @endif
                                     </div>
 
                                     <a href="{{ route('admin-login') }}" class="d-block mt-5 btn btn-link">

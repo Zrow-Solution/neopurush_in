@@ -17,6 +17,8 @@ use Modules\Currency\Models\Currency;
 use Modules\Entertainment\Models\Entertainment;
 use Modules\Page\Models\Page;
 use Illuminate\Support\Facades\File;
+use GeoIp2\Database\Reader;
+
 
 if (!function_exists('mail_footer')) {
 function mail_footer($type)
@@ -2090,4 +2092,27 @@ function deleteBunnyStreamVideoByFile(string $fileName): bool
     
     // Delete by filename from Bunny Stream
     return bunnyDeleteVideo($fileName, false);
+}
+
+function getCountryCode()
+{
+    try {
+
+        $reader = new Reader(storage_path('app/geoip/IP2LOCATION-LITE-DB1.MMDB'));
+
+        $ip = request()->ip();
+
+        // Localhost testing
+        if ($ip == '127.0.0.1' || $ip == '::1') {
+            $ip = '8.8.8.8'; // Test IP
+        }
+
+        $record = $reader->country($ip);
+
+        return $record->country->isoCode;
+
+    } catch (\Exception $e) {
+
+        return 'IN'; // Default
+    }
 }
