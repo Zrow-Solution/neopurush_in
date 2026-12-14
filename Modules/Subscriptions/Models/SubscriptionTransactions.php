@@ -22,31 +22,4 @@ class SubscriptionTransactions extends BaseModel
     {
         return $this->belongsTo(Subscription::class, 'subscriptions_id', 'id');
     }
-
-    protected static function booted()
-    {
-        static::created(function ($txn) {
-            if ($txn->payment_type !== 'sabpaisa') {
-                return;
-            }
-
-            $sub = \Modules\Subscriptions\Models\Subscription::find($txn->subscriptions_id);
-
-            if (!$sub || !empty($sub->merchant_id)) {
-                return;
-            }
-
-            $pending = \Modules\Subscriptions\Models\Subscription::where('user_id', $txn->user_id)
-                ->where('status', 'pending')
-                ->where('payment_id', 'like', 'ORD\_%')
-                ->where('id', '!=', $sub->id)
-                ->orderByDesc('id')
-                ->first();
-
-            if ($pending) {
-                $sub->update(['merchant_id' => $pending->merchant_id]);
-                $pending->delete();   // pending row ka kaam khatam
-            }
-        });
-    }
 }

@@ -793,8 +793,7 @@ class PaymentController extends Controller
 
             $returnUrl = url('/api/sabpaisa/success') .
                 '?user_id=' . $user_id .
-                '&plan_id=' . $plan_id .
-                '&merchant_id=' . $merchantId;
+                '&plan_id=' . $plan_id;
 
             // Generate Checksum
             $input = "{$merchantId}|{$merchantTxnId}|{$amount}|INR|{$timestamp}";
