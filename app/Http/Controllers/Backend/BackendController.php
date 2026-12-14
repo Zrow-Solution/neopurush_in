@@ -197,19 +197,63 @@ class BackendController extends Controller
         $totalUsageFormatted = 0;
 
         return view('backend.dashboard.index', compact(
-            'defaultFormat','dateRange','totalUsageFormatted','count_of_rent_movie','count_of_rent_episode','rent_revenue','subscription_revenue','totalreview','totalsoontoexpire','total_revenue','allUsers', 'newUsersCount', 'totalDownloads', 'totalTransactions', 'transactions', 'entertainments','totalusers','activeusers','totalSubscribers','totalmovies','totaltvshow','totalvideo','reviewData','subscriptionData','count_of_rent_video',
-            'usersChangePercent','usersChangeUp',
-            'subsChangePercent','subsChangeUp',
-            'soonExpireChangePercent','soonExpireChangeUp',
-            'reviewsChangePercent','reviewsChangeUp',
-            'subscriptionRevenueChangePercent','subscriptionRevenueChangeUp',
-            'rentRevenueChangePercent','rentRevenueChangeUp',
-            'totalRevenueChangePercent','totalRevenueChangeUp',
-            'rentContentChangePercent','rentContentChangeUp',
-            'usersTrend','subsTrend','soonExpireTrend','reviewsTrend',
-            'subscriptionRevenueTrend','rentRevenueTrend','totalRevenueTrend','rentContentTrend',
-            'usersTrendDates','subsTrendDates','soonExpireTrendDates','reviewsTrendDates',
-            'subscriptionRevenueTrendDates','rentRevenueTrendDates','totalRevenueTrendDates','rentContentTrendDates'
+            'defaultFormat',
+            'dateRange',
+            'totalUsageFormatted',
+            'count_of_rent_movie',
+            'count_of_rent_episode',
+            'rent_revenue',
+            'subscription_revenue',
+            'totalreview',
+            'totalsoontoexpire',
+            'total_revenue',
+            'allUsers',
+            'newUsersCount',
+            'totalDownloads',
+            'totalTransactions',
+            'transactions',
+            'entertainments',
+            'totalusers',
+            'activeusers',
+            'totalSubscribers',
+            'totalmovies',
+            'totaltvshow',
+            'totalvideo',
+            'reviewData',
+            'subscriptionData',
+            'count_of_rent_video',
+            'usersChangePercent',
+            'usersChangeUp',
+            'subsChangePercent',
+            'subsChangeUp',
+            'soonExpireChangePercent',
+            'soonExpireChangeUp',
+            'reviewsChangePercent',
+            'reviewsChangeUp',
+            'subscriptionRevenueChangePercent',
+            'subscriptionRevenueChangeUp',
+            'rentRevenueChangePercent',
+            'rentRevenueChangeUp',
+            'totalRevenueChangePercent',
+            'totalRevenueChangeUp',
+            'rentContentChangePercent',
+            'rentContentChangeUp',
+            'usersTrend',
+            'subsTrend',
+            'soonExpireTrend',
+            'reviewsTrend',
+            'subscriptionRevenueTrend',
+            'rentRevenueTrend',
+            'totalRevenueTrend',
+            'rentContentTrend',
+            'usersTrendDates',
+            'subsTrendDates',
+            'soonExpireTrendDates',
+            'reviewsTrendDates',
+            'subscriptionRevenueTrendDates',
+            'rentRevenueTrendDates',
+            'totalRevenueTrendDates',
+            'rentContentTrendDates'
         ));
     }
 
@@ -275,11 +319,32 @@ class BackendController extends Controller
         $soonExpireTrend = [$soonExpirePrevious, $soonExpireCurrent];
         $soonExpireTrendDates = $this->generateTrendDates($previousStart, $previousEnd, $currentStart, $currentEnd);
 
-        return compact('allUsers', 'newUsersCount', 'totalusers', 'activeusers', 'totalSubscribers',
-                      'usersCurrent', 'usersPrevious', 'usersChangePercent', 'usersChangeUp', 'usersTrend', 'usersTrendDates',
-                      'subsCurrent', 'subsPrevious', 'subsChangePercent', 'subsChangeUp', 'subsTrend', 'subsTrendDates',
-                      'totalsoontoexpire', 'soonExpireCurrent', 'soonExpirePrevious', 'soonExpireChangePercent',
-                      'soonExpireChangeUp', 'soonExpireTrend', 'soonExpireTrendDates');
+        return compact(
+            'allUsers',
+            'newUsersCount',
+            'totalusers',
+            'activeusers',
+            'totalSubscribers',
+            'usersCurrent',
+            'usersPrevious',
+            'usersChangePercent',
+            'usersChangeUp',
+            'usersTrend',
+            'usersTrendDates',
+            'subsCurrent',
+            'subsPrevious',
+            'subsChangePercent',
+            'subsChangeUp',
+            'subsTrend',
+            'subsTrendDates',
+            'totalsoontoexpire',
+            'soonExpireCurrent',
+            'soonExpirePrevious',
+            'soonExpireChangePercent',
+            'soonExpireChangeUp',
+            'soonExpireTrend',
+            'soonExpireTrendDates'
+        );
     }
 
     /**
@@ -311,10 +376,7 @@ class BackendController extends Controller
      */
     private function getSubscriptionData($startDate, $endDate)
     {
-        $subscriptionDataQuery = Subscription::with('user', 'subscription_transaction', 'plan')->where(function ($q) {
-                    $q->whereNull('subscriptions.merchant_id')
-                      ->orWhere('subscriptions.merchant_id', '!=', 'ZROW2');
-                });
+        $subscriptionDataQuery = Subscription::with('user', 'subscription_transaction', 'plan');
         if ($startDate && $endDate) {
             $subscriptionDataQuery->whereBetween('created_at', [$startDate, $endDate]);
         }
@@ -367,10 +429,23 @@ class BackendController extends Controller
         $totalRevenueTrend = [$totalRevenuePrevious, $totalRevenueCurrent];
         $totalRevenueTrendDates = $this->generateTrendDates($previousStart, $previousEnd, $currentStart, $currentEnd);
 
-        return compact('subscription_revenue', 'rent_revenue', 'total_revenue', 'subscriptionRevenueChangePercent',
-                      'subscriptionRevenueChangeUp', 'subscriptionRevenueTrend', 'subscriptionRevenueTrendDates',
-                      'rentRevenueChangePercent', 'rentRevenueChangeUp', 'rentRevenueTrend', 'rentRevenueTrendDates',
-                      'totalRevenueChangePercent', 'totalRevenueChangeUp', 'totalRevenueTrend', 'totalRevenueTrendDates');
+        return compact(
+            'subscription_revenue',
+            'rent_revenue',
+            'total_revenue',
+            'subscriptionRevenueChangePercent',
+            'subscriptionRevenueChangeUp',
+            'subscriptionRevenueTrend',
+            'subscriptionRevenueTrendDates',
+            'rentRevenueChangePercent',
+            'rentRevenueChangeUp',
+            'rentRevenueTrend',
+            'rentRevenueTrendDates',
+            'totalRevenueChangePercent',
+            'totalRevenueChangeUp',
+            'totalRevenueTrend',
+            'totalRevenueTrendDates'
+        );
     }
 
     /**
@@ -410,8 +485,15 @@ class BackendController extends Controller
         $rentContentTrend = [$rentContentPrevious, $rentContentCurrent];
         $rentContentTrendDates = $this->generateTrendDates($previousStart, $previousEnd, $currentStart, $currentEnd);
 
-        return compact('count_of_rent_movie', 'count_of_rent_episode', 'count_of_rent_video',
-                      'rentContentChangePercent', 'rentContentChangeUp', 'rentContentTrend', 'rentContentTrendDates');
+        return compact(
+            'count_of_rent_movie',
+            'count_of_rent_episode',
+            'count_of_rent_video',
+            'rentContentChangePercent',
+            'rentContentChangeUp',
+            'rentContentTrend',
+            'rentContentTrendDates'
+        );
     }
 
     /**
@@ -432,7 +514,7 @@ class BackendController extends Controller
         $reviewsTrendDates = $this->generateTrendDates($previousStart, $previousEnd, $currentStart, $currentEnd);
 
         $reviewDataQuery = Review::with(['entertainment', 'user'])
-            ->whereHas('entertainment', function($query) {
+            ->whereHas('entertainment', function ($query) {
                 if (isenablemodule('tvshow') == 1 && isenablemodule('movie') == 1) {
                     $query->where('type', 'movie')->orwhere('type', 'tvshow');
                 } else {
@@ -449,8 +531,14 @@ class BackendController extends Controller
         }
         $reviewData = $reviewDataQuery->orderBy('created_at', 'desc')->take(6)->get();
 
-        return compact('totalreview', 'reviewsChangePercent', 'reviewsChangeUp', 'reviewsTrend',
-                      'reviewsTrendDates', 'reviewData');
+        return compact(
+            'totalreview',
+            'reviewsChangePercent',
+            'reviewsChangeUp',
+            'reviewsTrend',
+            'reviewsTrendDates',
+            'reviewData'
+        );
     }
 
     /**
@@ -690,9 +778,9 @@ class BackendController extends Controller
 
         if ($type == 'Year') {
             $monthlyTotalsQuery = Subscription::selectRaw('YEAR(start_date) as year, MONTH(start_date) as month, plan_id')
-            ->selectRaw('COUNT(*) as total_subscribers') // Get a comma-separated list of unique user_ids
-            ->groupByRaw('YEAR(start_date), MONTH(start_date), plan_id')
-            ->orderByRaw('YEAR(start_date), MONTH(start_date), plan_id');
+                ->selectRaw('COUNT(*) as total_subscribers') // Get a comma-separated list of unique user_ids
+                ->groupByRaw('YEAR(start_date), MONTH(start_date), plan_id')
+                ->orderByRaw('YEAR(start_date), MONTH(start_date), plan_id');
             if ($startDate && $endDate) {
                 $monthlyTotalsQuery->whereBetween('start_date', [$startDate, $endDate]);
             }
@@ -855,13 +943,13 @@ class BackendController extends Controller
 
     public function getGenreChartData(Request $request)
     {
-       [$startDate, $endDate] = $this->parseDateRange($request->get('date_range'));
+        [$startDate, $endDate] = $this->parseDateRange($request->get('date_range'));
 
         $genreData = Genres::withCount(['entertainmentGenerMappings' => function ($q) use ($startDate, $endDate) {
-                if ($startDate && $endDate) {
-                    $q->whereBetween('created_at', [$startDate, $endDate]);
-                }
-            }])
+            if ($startDate && $endDate) {
+                $q->whereBetween('created_at', [$startDate, $endDate]);
+            }
+        }])
             ->orderBy('entertainment_gener_mappings_count', 'desc')
             ->limit(5)
             ->get();
@@ -888,7 +976,7 @@ class BackendController extends Controller
 
     public function getMostwatchChartData(Request $request, $type)
     {
-       [$startDate, $endDate] = $this->parseDateRange($request->get('date_range'));
+        [$startDate, $endDate] = $this->parseDateRange($request->get('date_range'));
 
         $currentMonth = Carbon::now()->month;
         $currentYear = Carbon::now()->year;
@@ -1060,7 +1148,7 @@ class BackendController extends Controller
     public function getTopRatedChartData(Request $request)
     {
         // Optional date range filter from request
-       [$startDate, $endDate] = $this->parseDateRange($request->get('date_range'));
+        [$startDate, $endDate] = $this->parseDateRange($request->get('date_range'));
 
         $topRatedQuery = Review::select('entertainment_id', DB::raw('AVG(rating) as avg_rating'))
             ->groupBy('entertainment_id')
@@ -1180,5 +1268,4 @@ class BackendController extends Controller
 
         return $dates;
     }
-
 }

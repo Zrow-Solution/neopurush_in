@@ -14,7 +14,8 @@ class Subscription extends BaseModel
 {
     use HasFactory;
     use SoftDeletes;
-    protected $fillable = ['plan_id',
+    protected $fillable = [
+        'plan_id',
         'user_id',
         'device_id',
         'start_date',
@@ -37,15 +38,6 @@ class Subscription extends BaseModel
         'merchant_id',
     ];
 
-  	protected static function booted()
-    {
-        static::creating(function ($subscription) {
-            if (empty($subscription->merchant_id) && $subscription->user_id) {
-                $subscription->merchant_id = Cache::get("sabpaisa_merchant_user_" . $subscription->user_id);
-            }
-        });
-    }
-  
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
@@ -65,12 +57,13 @@ class Subscription extends BaseModel
     {
         return \Modules\Subscriptions\Database\factories\SubscriptionFactory::new();
     }
-    public static function checkPlanSupportDevice($user_id,$device_type = []){
-        $user = User::where('id',$user_id)->first();
+    public static function checkPlanSupportDevice($user_id, $device_type = [])
+    {
+        $user = User::where('id', $user_id)->first();
         $currentSubscription = Subscription::where('user_id', $user_id)
-        ->where('status', 'active')
-        ->orderBY('id','desc')
-        ->first();
+            ->where('status', 'active')
+            ->orderBY('id', 'desc')
+            ->first();
         $agent = new Agent();
 
         // Determine device type

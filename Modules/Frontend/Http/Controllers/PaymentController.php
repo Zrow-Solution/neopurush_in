@@ -32,6 +32,7 @@ use PayPal\Rest\ApiContext;
 use PayPal\Auth\OAuthTokenCredential;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 use Jose\Component\Encryption\Algorithm\ContentEncryption\A128CBCHS256;
 use Jose\Component\Encryption\Algorithm\KeyEncryption\RSAOAEP256;
@@ -98,6 +99,7 @@ class PaymentController extends Controller
             'payu' => 'PayUPayment',
             'sabpaisa' => 'SabPaisaPayment',
             'payglocal' => 'PayGlocalPayment',
+            'pinelab' => 'PineLabsPayment',
             'zwitch' => 'ZwitchPayment',
             'flutterwave' => 'FlutterwavePayment',
             'rocketpay' => 'createRocketpayPayment',
@@ -178,6 +180,103 @@ class PaymentController extends Controller
         } catch (\Exception $e) {
 
             return response()->json(['error' => 'Something went wrong. Please try again later.'], 500);
+        }
+    }
+
+    protected function PineLabsPayment(Request $request, $price, $promotionId = null)
+    {
+        try {
+            $clientId     = GetpaymentMethod('pinelab_api_key');
+            $clientSecret = GetpaymentMethod('pinelab_secret_key');
+
+            if (!$clientId || !$clientSecret) {
+                return response()->json(['error' => 'Pine Labs credentials not configured.'], 400);
+            }
+
+            // 1. Token (yeh sahi hai)
+            $tokenResponse = Http::withHeaders([
+                'Content-Type'      => 'application/json',
+                'Accept'            => 'application/json',
+                'Request-ID'        => (string) Str::uuid(),
+                'Request-Timestamp' => now()->toIso8601String(),
+            ])->post('https://pluraluat.v2.pinepg.in/api/auth/v1/token', [
+                'client_id'     => $clientId,
+                'client_secret' => $clientSecret,
+                'grant_type'    => 'client_credentials'
+            ]);
+
+            if (!$tokenResponse->successful()) {
+                Log::error('Pine Labs Token Error', [
+                    'status' => $tokenResponse->status(),
+                    'body'   => $tokenResponse->body()
+                ]);
+                return response()->json(['error' => 'Pine Labs authentication failed.'], 400);
+            }
+
+            $accessToken = $tokenResponse->json()['access_token'] ?? null;
+            if (!$accessToken) {
+                return response()->json(['error' => 'Pine Labs token not received.'], 400);
+            }
+
+            // 2. HOSTED CHECKOUT ORDER (endpoint alag hai!)
+            $plan_id = $request->input('plan_id');
+            $user    = auth()->user();
+
+            $orderPayload = [
+                'merchant_order_reference' => 'OTT_' . time() . rand(1000, 9999),
+                'order_amount' => [
+                    'value'    => (int)($price * 100),
+                    'currency' => 'INR'
+                ],
+                'integration_mode' => 'REDIRECT',  // YEH ZAROORI HAI
+                'pre_auth' => false,
+                'allowed_payment_methods' => ['CARD', 'UPI', 'NETBANKING', 'WALLET'],
+                'callback_url' => url('/payment/success') . '?gateway=pinelab&plan_id=' . $plan_id . '&user_id=' . $user->id . '&promotion_id=' . $promotionId,
+                'failure_callback_url' => url('/payment/cancel'),
+                'purchase_details' => [
+                    'customer' => [
+                        'email_id'      => $user->email,
+                        'first_name'    => $user->first_name ?? $user->name ?? 'Customer',
+                        'last_name'     => $user->last_name ?? ' ',
+                        'mobile_number' => $user->phone ?? '9999999999',
+                        'country_code'  => '91'
+                    ]
+                ]
+            ];
+
+            // SAHI ENDPOINT: /api/checkout/v1/orders (na ki /api/pay/v1/orders)
+            $orderResponse = Http::withToken($accessToken)
+                ->withHeaders([
+                    'Content-Type'      => 'application/json',
+                    'Accept'            => 'application/json',
+                    'Request-ID'        => (string) Str::uuid(),
+                    'Request-Timestamp' => now()->toIso8601String(),
+                ])
+                ->post('https://pluraluat.v2.pinepg.in/api/checkout/v1/orders', $orderPayload);
+
+            if (!$orderResponse->successful()) {
+                Log::error('Pine Labs Order Error', [
+                    'status' => $orderResponse->status(),
+                    'body'   => $orderResponse->body()
+                ]);
+                return response()->json(['error' => 'Unable to create Pine Labs order.'], 400);
+            }
+
+            $orderData   = $orderResponse->json();
+            $orderId     = $orderData['order_id'] ?? null;
+            $redirectUrl = $orderData['redirect_url'] ?? null;
+
+            if (!$orderId || !$redirectUrl) {
+                Log::error('Pine Labs Order Response Invalid', $orderData);
+                return response()->json(['error' => 'Invalid response from Pine Labs.'], 400);
+            }
+
+            session(['pinelab_order_id' => $orderId]);
+
+            return response()->json(['redirect' => $redirectUrl]);
+        } catch (\Exception $e) {
+            Log::error('Pine Labs Payment Exception: ' . $e->getMessage());
+            return response()->json(['error' => 'Something went wrong: ' . $e->getMessage()], 500);
         }
     }
 
@@ -677,64 +776,11 @@ class PaymentController extends Controller
         try {
 
             // Gateway Credentials
-            // $apiKey      = setting('sabpaisa_api_key');
-            // $merchantId  = setting('sabpaisa_merchant');
-            // $secretKey   = setting('sabpaisa_secret_key');
+            $apiKey      = setting('sabpaisa_api_key');
+            $merchantId  = setting('sabpaisa_merchant');
+            $secretKey   = setting('sabpaisa_secret_key');
 
             $user_id = $request->user_id;
-
-            $user = User::find($user_id);
-
-            if (!$user) {
-                return response()->json([
-                    'status' => false,
-                    'message' => 'User not found.'
-                ], 404);
-            }
-
-            // Existing users always NEO
-            $cutoffDate = \Carbon\Carbon::parse('2026-11-12 00:00:00');
-
-            if ($user->created_at->lte($cutoffDate)) {
-
-                $profile = 'neo';
-            } else {
-
-                // New user: first 1 hour active gateway
-                $registrationTime = \Carbon\Carbon::parse($user->created_at);
-
-                $oneHourExpiry = $registrationTime->copy()->addMinutes(2880);
-
-                if (now()->lt($oneHourExpiry)) {
-
-                    $path = storage_path('app/sabpaisa.json');
-
-                    $data = json_decode(file_get_contents($path), true);
-
-                    $profile = $data['active'] ?? 'neo';
-                } else {
-
-                    // After 1 hour always NEO
-                    $profile = 'neo';
-                }
-            }
-
-            $credentials = config("sabpaisa.profiles.{$profile}");
-
-            if (
-                empty($credentials['api_key']) ||
-                empty($credentials['merchant']) ||
-                empty($credentials['secret_key'])
-            ) {
-                throw new \Exception("SabPaisa {$profile} credentials missing.");
-            }
-
-            $apiKey = $credentials['api_key'];
-            $merchantId = $credentials['merchant'];
-            $secretKey = $credentials['secret_key'];
-
-            Cache::put("sabpaisa_merchant_user_{$user_id}", $merchantId, now()->addHours(3));
-            // $user_id = $request->user_id;
             $plan_id = $request->plan_id;
             $price = $request->price;
 
@@ -835,12 +881,6 @@ class PaymentController extends Controller
                 $plan->duration_value
             );
 
-            $merchantId = $request->query('merchant_id')
-                ?: $request->input('merchant_id')
-                ?: Cache::get("sabpaisa_merchant_user_" . $user_id);
-
-            Log::info('SabPaisa merchant resolved', ['merchant_id' => $merchantId]);
-
             $subscription = Subscription::create([
                 'plan_id'      => $plan->id,
                 'user_id'      => $user->id,
@@ -849,9 +889,7 @@ class PaymentController extends Controller
                 'status'       => 'active',
                 'amount'       => $amount,
                 'payment_id'   => $transaction_id,
-                'merchant_id'  => $merchantId,
             ]);
-
 
             SubscriptionTransactions::create([
                 'user_id'           => $user->id,
@@ -1997,6 +2035,8 @@ class PaymentController extends Controller
                 return $this->handlePayUSuccess($request);
             case 'sabpaisa':
                 return $this->handleSabPaisaSuccess($request);
+            case 'pinelab':
+                return $this->handlePineLabsSuccess($request);
             case 'payglocal':
                 return $this->handlePayGlocalSuccess($request);
             case 'cashfree':
@@ -2181,6 +2221,84 @@ class PaymentController extends Controller
         ]);
     }
 
+    protected function handlePineLabsSuccess(Request $request)
+    {
+        try {
+            Log::info('Pine Labs Success Callback', $request->all());
+
+            $orderId     = $request->input('order_id');
+            $status      = $request->input('status');
+            $signature   = $request->input('signature');
+            $plan_id     = $request->input('plan_id');
+            $userId      = $request->input('user_id');
+            $promotionId = $request->input('promotion_id');
+
+            if (!$orderId || !$plan_id) {
+                return redirect('/')->with('error', 'Pine Labs: Missing required parameters.');
+            }
+
+            // Signature verify karo
+            $secretKey = GetpaymentMethod('pinelab_secret_key');
+            if (!$secretKey) {
+                Log::error('Pine Labs secret key not configured');
+                return redirect('/')->with('error', 'Pine Labs configuration error.');
+            }
+
+            // Pine Labs signature format: order_id|status|error_code|error_message
+            $signatureInput = $orderId . '|' . $status;
+            if ($request->has('error_code')) {
+                $signatureInput .= '|' . $request->input('error_code');
+            }
+            if ($request->has('error_message')) {
+                $signatureInput .= '|' . $request->input('error_message');
+            }
+
+            $expectedSignature = strtoupper(hash_hmac('sha256', $signatureInput, $secretKey));
+
+            Log::info('Pine Labs Signature Check', [
+                'input'    => $signatureInput,
+                'expected' => $expectedSignature,
+                'received' => $signature
+            ]);
+
+            if (!hash_equals($expectedSignature, strtoupper($signature ?? ''))) {
+                Log::error('Pine Labs Signature Mismatch');
+                return redirect('/')->with('error', 'Payment verification failed.');
+            }
+
+            if ($status !== 'PROCESSED' && $status !== 'AUTHORIZED') {
+                return redirect('/')->with('error', 'Payment was not successful. Status: ' . $status);
+            }
+
+            // Amount session se lo (order create karte waqt save kiya tha)
+            $amount = session('pinelab_amount');
+
+            if (!$amount) {
+                $plan = Plan::find($plan_id);
+                $amount = $plan ? $plan->price : 0;
+            }
+
+            $user = $userId ? User::find($userId) : auth()->user();
+            if (!$user) {
+                return redirect('/')->with('error', 'User not found.');
+            }
+
+            return $this->handlePaymentSuccess(
+                $plan_id,
+                $amount,
+                'pinelab',
+                $orderId,
+                $promotionId,
+                $user->id
+            );
+        } catch (\Exception $e) {
+            Log::error('Pine Labs Callback Error: ' . $e->getMessage(), [
+                'line' => $e->getLine(),
+                'file' => $e->getFile()
+            ]);
+            return redirect('/')->with('error', 'Error processing Pine Labs payment.');
+        }
+    }
     protected function handlePayGlocalSuccess(Request $request)
     {
         try {

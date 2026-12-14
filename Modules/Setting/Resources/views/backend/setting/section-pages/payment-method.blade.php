@@ -214,6 +214,58 @@
                 </div>
             </div>
 
+            {{-- Pinelab --}}
+            <div class="form-group border-bottom pb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label class="form-label m-0" for="payment_method_pinelab">{{ __('frontend.pinelab') }}</label>
+                    <input type="hidden" value="0" name="pinelab_payment_method">
+                    <div class="form-check form-switch m-0">
+                        <input class="form-check-input toggle-input" data-toggle-target="#pinelab-fields" value="1"
+                            name="pinelab_payment_method" id="payment_method_pinelab" type="checkbox"
+                            {{ old('pinelab_payment_method', $settings['pinelab_payment_method'] ?? 0) == 1 ? 'checked' : '' }} />
+                    </div>
+                </div>
+            </div>
+            <div id="pinelab-fields"
+                class="ps-3 {{ old('pinelab_payment_method', $settings['pinelab_payment_method'] ?? 0) == 1 ? '' : 'd-none' }}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="pinelab_merchant">{{ __('frontend.merchant') }}</label>
+                            <input type="text" class="form-control @error('pinelab_merchant') is-invalid @enderror"
+                                name="pinelab_merchant" id="pinelab_merchant"
+                                value="{{ old('pinelab_merchant', $settings['pinelab_merchant'] ?? '') }}">
+                            @error('pinelab_merchant')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="pinelab_api_key">{{ __('messages.api_key') }}</label>
+                            <input type="text" class="form-control @error('pinelab_api_key') is-invalid @enderror"
+                                name="pinelab_api_key" id="pinelab_api_key"
+                                value="{{ old('pinelab_api_key', $settings['pinelab_api_key'] ?? '') }}">
+                            @error('pinelab_api_key')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label"
+                                for="pinelab_secret_key">{{ __('setting_payment_method.lbl_secret_key') }}</label>
+                            <input type="text" class="form-control @error('pinelab_secret_key') is-invalid @enderror"
+                                name="pinelab_secret_key" id="pinelab_secret_key"
+                                value="{{ old('pinelab_secret_key', $settings['pinelab_secret_key'] ?? '') }}">
+                            @error('pinelab_secret_key')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {{-- Paystack --}}
             <div class="form-group border-bottom pb-3">
                 <div class="d-flex justify-content-between align-items-center">

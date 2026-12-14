@@ -14,6 +14,6 @@ class VerifyCsrfToken extends Middleware
     protected $except = [
         'payment/success',
         'payment/failure',
-        'api/payglocal/callback', // <--- YEH LINE ADD KAREIN
+        'api/payglocal/callback',
     ];
 }

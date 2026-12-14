@@ -10,6 +10,9 @@ use Modules\Tax\Models\Tax;
 use App\Models\MobileSetting;
 use Modules\Subscriptions\Models\Subscription;
 use App\Models\Device;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\File;
 use Modules\Subscriptions\Models\PlanLimitation;
 
 class SettingController extends Controller
@@ -22,7 +25,7 @@ class SettingController extends Controller
 
         $response = [];
         // Define the specific names you want to include
-        $specificNames = ['app_name', 'footer_text', 'primary', 'razorpay_secretkey', 'razorpay_publickey', 'payu_saltkey', 'payglocal_merchant', 'payglocal_api_key', 'payglocal_secret_key', 'sabpaisa_merchant', 'sabpaisa_api_key', 'sabpaisa_secret_key', 'payu_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code', 'cinet_siteid', 'cinet_api_key', 'cinet_Secret_key', 'sadad_Sadadkey', 'sadad_id_key', 'sadad_Domain', 'airtel_money_secretkey', 'airtel_money_client_id', 'phonepe_App_id', 'phonepe_Merchant_id', 'phonepe_salt_key', 'phonepe_salt_index', 'midtrans_client_id', 'midtrans_server_key', 'iap_entitlement_id', 'iap_apple_api_key', 'iap_google_api_key'];
+        $specificNames = ['app_name', 'footer_text', 'primary', 'razorpay_secretkey', 'razorpay_publickey', 'payu_saltkey', 'pinelab_merchant', 'pinelab_api_key', 'pinelab_secret_key', 'payglocal_merchant', 'payglocal_api_key', 'payglocal_secret_key', 'sabpaisa_merchant', 'sabpaisa_api_key', 'sabpaisa_secret_key', 'payu_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code', 'cinet_siteid', 'cinet_api_key', 'cinet_Secret_key', 'sadad_Sadadkey', 'sadad_id_key', 'sadad_Domain', 'airtel_money_secretkey', 'airtel_money_client_id', 'phonepe_App_id', 'phonepe_Merchant_id', 'phonepe_salt_key', 'phonepe_salt_index', 'midtrans_client_id', 'midtrans_server_key', 'iap_entitlement_id', 'iap_apple_api_key', 'iap_google_api_key'];
 
         foreach ($settings as $name => $value) {
             if (in_array($name, $specificNames)) {
@@ -65,6 +68,13 @@ class SettingController extends Controller
                 } elseif (strpos($name, 'payglocal_') === 0 && $request->is_authenticated == 1 && $settings['payglocal_payment_method'] == 1) {
                     $nestedKey = 'payglocal_pay';
                     $nestedName = str_replace('', 'payglocal_', $name);
+                    if (!isset($response[$nestedKey])) {
+                        $response[$nestedKey] = [];
+                    }
+                    $response[$nestedKey][$nestedName] = $value;
+                } elseif (strpos($name, 'pinelab_') === 0 && $request->is_authenticated == 1 && $settings['pinelab_payment_method'] == 1) {
+                    $nestedKey = 'pinelab_pay';
+                    $nestedName = str_replace('', 'pinelab_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
@@ -146,6 +156,8 @@ class SettingController extends Controller
                 } elseif (!strpos($name, 'rocketpay_') === 0) {
                     $response[$name] = $value;
                 } elseif (!strpos($name, 'payglocal_') === 0) {
+                    $response[$name] = $value;
+                } elseif (!strpos($name, 'pinelab_') === 0) {
                     $response[$name] = $value;
                 } elseif (!strpos($name, 'sabpaisa_') === 0) {
                     $response[$name] = $value;
@@ -402,13 +414,11 @@ class SettingController extends Controller
 
     public function getPaymentMethods(Request $request)
     {
-
-
         $settings = Setting::orderBy('id', 'asc')->pluck('val', 'name');
 
         $response = [];
         // Define the specific names you want to include
-        $specificNames = ['app_name', 'payglocal_merchant', 'payglocal_api_key', 'payglocal_secret_key', 'sabpaisa_merchant', 'sabpaisa_api_key', 'sabpaisa_secret_key', 'footer_text', 'primary', 'payu_saltkey', 'payu_publickey', 'cashfree_secretkey', 'cashfree_publickey', 'razorpay_secretkey', 'razorpay_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code', 'cinet_siteid', 'cinet_api_key', 'cinet_Secret_key', 'sadad_Sadadkey', 'sadad_id_key', 'sadad_Domain', 'airtel_money_secretkey', 'airtel_money_client_id', 'phonepe_App_id', 'phonepe_Merchant_id', 'phonepe_salt_key', 'phonepe_salt_index', 'midtrans_client_id', 'midtrans_server_key', 'iap_entitlement_id', 'iap_apple_api_key', 'iap_google_api_key'];
+        $specificNames = ['app_name', 'pinelab_merchant', 'pinelab_api_key', 'pinelab_secret_key', 'payglocal_merchant', 'payglocal_api_key', 'payglocal_secret_key', 'sabpaisa_merchant', 'sabpaisa_api_key', 'sabpaisa_secret_key', 'footer_text', 'primary', 'payu_saltkey', 'payu_publickey', 'cashfree_secretkey', 'cashfree_publickey', 'razorpay_secretkey', 'razorpay_publickey', 'zwitch_secretkey', 'zwitch_publickey', 'stripe_secretkey', 'stripe_publickey', 'paystack_secretkey', 'paystack_publickey', 'paypal_secretkey', 'paypal_clientid', 'flutterwave_secretkey', 'flutterwave_publickey', 'onesignal_app_id', 'onesignal_rest_api_key', 'onesignal_channel_id', 'google_maps_key', 'helpline_number', 'copyright', 'inquriy_email', 'site_description', 'customer_app_play_store', 'customer_app_app_store', 'isForceUpdate', 'version_code', 'cinet_siteid', 'cinet_api_key', 'cinet_Secret_key', 'sadad_Sadadkey', 'sadad_id_key', 'sadad_Domain', 'airtel_money_secretkey', 'airtel_money_client_id', 'phonepe_App_id', 'phonepe_Merchant_id', 'phonepe_salt_key', 'phonepe_salt_index', 'midtrans_client_id', 'midtrans_server_key', 'iap_entitlement_id', 'iap_apple_api_key', 'iap_google_api_key'];
 
         foreach ($settings as $name => $value) {
             if (in_array($name, $specificNames)) {
@@ -451,6 +461,13 @@ class SettingController extends Controller
                 } elseif (strpos($name, 'payglocal_') === 0 && $settings['payglocal_payment_method'] == 1) {
                     $nestedKey = 'payglocal_pay';
                     $nestedName = str_replace('', 'payglocal_', $name);
+                    if (!isset($response[$nestedKey])) {
+                        $response[$nestedKey] = [];
+                    }
+                    $response[$nestedKey][$nestedName] = $value;
+                } elseif (strpos($name, 'pinelab_') === 0 && $settings['pinelab_payment_method'] == 1) {
+                    $nestedKey = 'pinelab_pay';
+                    $nestedName = str_replace('', 'pinelab_', $name);
                     if (!isset($response[$nestedKey])) {
                         $response[$nestedKey] = [];
                     }
@@ -548,6 +565,8 @@ class SettingController extends Controller
                 } elseif (!strpos($name, 'rocketpay_') === 0) {
                     $response[$name] = $value;
                 } elseif (!strpos($name, 'payglocal_') === 0) {
+                    $response[$name] = $value;
+                } elseif (!strpos($name, 'pinelab_') === 0) {
                     $response[$name] = $value;
                 } elseif (!strpos($name, 'sabpaisa_') === 0) {
                     $response[$name] = $value;

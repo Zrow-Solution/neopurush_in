@@ -159,6 +159,7 @@
                         'payu_payment_method' => 'payu',
                         'sabpaisa_payment_method' => 'sabpaisa',
                         'payglocal_payment_method' => 'payglocal',
+                        'pinelab_payment_method' => 'pinelab',
                         'flutterwave_payment_method' => 'flutterwave',
                         'cashfree_payment_method' => 'cashfree',
                         'rocketpay_payment_method' => 'rocketpay',
@@ -211,6 +212,8 @@
                                                         @elseif($method == 'sabpaisa')
                                                             <i class="ph-bold ph-credit-card text-primary"></i>
                                                         @elseif($method == 'payglocal')
+                                                            <i class="ph-bold ph-credit-card text-primary"></i>
+                                                        @elseif($method == 'pinelab')
                                                             <i class="ph-bold ph-credit-card text-primary"></i>
                                                         @endif
                                                         <span class="ms-2 ">{{ __('frontend.' . $method) }}</span>
@@ -1055,6 +1058,68 @@
                             const errorData = xhr.responseJSON || {};
                             const errorMessage = errorData.error ||
                                 'PayGlocal payment initialization failed.';
+                            $('#errorModalMessage').text(errorMessage);
+                            if (!$('#errorModal').hasClass('show')) {
+                                $('#errorModal').modal('show');
+                            }
+                        }
+                    });
+                });
+
+                // ===============================
+                // PINE LABS PAYMENT
+                // ===============================
+                $('#payment-form').on('submit', function(e) {
+                    // Agar payment method pinelab nahi hai, toh normal submit hone do
+                    if ($('#payment-method').val() !== 'pinelab') {
+                        return true;
+                    }
+
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+
+                    const btn = $("#paymentSubmitBtn");
+                    if (btn.length) {
+                        btn.prop("disabled", true).text("Processing...");
+                    }
+
+                    const formData = new FormData(this);
+                    const selectedPromotionId = $('.coupon-radio:checked').val();
+                    if (selectedPromotionId) {
+                        formData.append('promotion_id', selectedPromotionId);
+                    }
+
+                    $.ajax({
+                        url: $(this).attr('action'),
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (btn.length) {
+                                btn.prop("disabled", false).text("Proceed Payment");
+                            }
+
+                            // Pine Labs redirect URL return karega
+                            if (response.redirect) {
+                                window.location.href = response.redirect;
+                            } else {
+                                $('#errorModalMessage').text('Invalid response from Pine Labs.');
+                                if (!$('#errorModal').hasClass('show')) {
+                                    $('#errorModal').modal('show');
+                                }
+                            }
+                        },
+                        error: function(xhr) {
+                            if (btn.length) {
+                                btn.prop("disabled", false).text("Proceed Payment");
+                            }
+                            const errorData = xhr.responseJSON || {};
+                            const errorMessage = errorData.error ||
+                                'Pine Labs payment initialization failed.';
                             $('#errorModalMessage').text(errorMessage);
                             if (!$('#errorModal').hasClass('show')) {
                                 $('#errorModal').modal('show');

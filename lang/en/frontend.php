@@ -148,6 +148,7 @@ return [
     'zwitch' => 'Zwitch',
     'payu' => 'PayU',
     'sabpaisa' => 'Sab Paisa',
+    'pinelab' => 'Pine Labs',
     'paystack' => 'Paystack',
     'paypal' => 'PayPal',
     'flutterwave' => 'Flutterwave',
